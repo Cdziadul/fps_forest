@@ -108,9 +108,12 @@ foreach ($name in $presets) {
         $report.vsync -ne 0 -or -not $report.packaged -or $report.debug_build) {
         throw 'Unexpected preset, size, duration, route or executable type. Check benchmark.json.'
     }
+    $valid3D = @($data | Where-Object {
+        $_.Process3DPercent -ge 0 -and $_.Process3DPercent -le 100
+    })
     $mean3D = $null
-    if ($data.Count) {
-        $mean3D = [math]::Round(($data | Measure-Object -Property Process3DPercent -Average).Average, 2)
+    if ($valid3D.Count) {
+        $mean3D = [math]::Round(($valid3D | Measure-Object -Property Process3DPercent -Average).Average, 2)
     }
     $summary += [pscustomobject][ordered]@{
         Preset = $report.preset
@@ -126,6 +129,8 @@ foreach ($name in $presets) {
         P99Ms = $report.overall.p99_ms
         Over60HzBudget = $report.overall.over_60hz_budget
         ProcessSamples = $data.Count
+        Process3DSamples = $valid3D.Count
+        Rejected3DSamples = $data.Count - $valid3D.Count
         Mean3DPercent = $mean3D
         PeakDedicatedMiB = ($data | Measure-Object DedicatedMiB -Maximum).Maximum
         PeakSharedMiB = ($data | Measure-Object SharedMiB -Maximum).Maximum

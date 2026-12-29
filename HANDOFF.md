@@ -2,7 +2,7 @@
 
 ## Current checkpoint
 
-Paused at the user's request after the token limit was reached. M1–M7 are complete. M8 has a working Windows release, a validated isolated launch and four completed release benchmark runs. Resume M8 at counter validation and packaged screenshots, then finish M9 documentation and delivery checks. No build or test processes remained running at the checkpoint.
+M1–M9 are complete. The original Windows release, eight packaged screenshots, credits, source manifest and performance report are in place. A cache-free Godot copy imported and exported successfully, and the re-export passed the headless suite. No milestone remains open. See the final delivery checkpoint below.
 
 ## Objective and required results
 
@@ -14,7 +14,7 @@ The original brief called for a photorealistic, peaceful 50 × 50 m wilderness p
 - M6 added Forest/scripts/walker.gd, soundscape.gd and verification.gd, connected by grove.gd and grove.tscn. The 42.90 m traversal and 59 checks passed with --verify after reducing ford shingle size. The mixer recording is .build/mix.wav. The motes shader responds to sunlight and shadow. Runtime captures in .build/review/motion and pollen confirmed wind movement and particles.
 - The user prefers visual fidelity over gameplay. Authored landmarks are combined with seeded scattering. World units are metres. +Y is up, -Z is north. The trailhead is at x -3.4, z 18.7, yaw 15.5 degrees right of north, pitch -3 degrees. Sun direction towards the light is normalized (0.316,0.545,-0.779). The ford crosses water at y 0.
 - The offline cache separates Blender and Python processing from the Godot runtime. Bake resources under Forest for export. The playable edge is around ±25 m. Terrain collision covers ±27 m. Extended scenery continues approximately 100 m.
-- The baseline is master at 2273229. The working tree has 30 modified tracked files and new untracked files. Run `git status --short --branch --untracked-files=all` for the full list. Local work includes Forest assets, shaders, scripts, generated scene and export preset, the Tools scripts, Docs/Godot-Notices.txt and the tracking files. .build, Forest/.godot and Distribution are ignored. Preserve all of them. No commit, push or deploy is authorized.
+- The working branch is `master` at `4e87e0d`. The implementation and Godot notices are in that commit. Release documentation, screenshots, benchmark counter handling and checkpoint updates are local changes. Run `git status --short --branch --untracked-files=all` for the full list. Preserve ignored build tools, caches, evidence and distribution files in `.build`, `Forest/.godot` and `Distribution`.
 
 ## Paths and data format
 
@@ -22,7 +22,7 @@ The original brief called for a photorealistic, peaceful 50 × 50 m wilderness p
 - Tools/land.py, trees.py, composition.py, geometry.py and assemble.py produce .build/assembly and the surface map. The six view anchors and stream centreline are in plan.json under extra. The scene has 292 models, 3,538 groups, 43,222 placements and 762 cylinder records. Tools/deadwood.py placed 77 wood brackets. Tools/stream.py bakes 44,569 connected cells and 33 hemispheres along the ford. Tools/check_world.py also tests the log supports, vegetation offsets and starting clearance. Tools/radiance.py --rays 96 builds the Embree ground light map. Tools/forest_floor.py provides terrain-following roots and Tools/undergrowth.py distributes the botanical layers. The native Godot asset builder is Tools/bake.gd. It saves Forest/generated/woods.scn and external materials. Forest/scripts/grove.gd and Forest/shaders handle the lighting, surface materials and capture mode. Inspect .build/review/grounded for six intermediate renders.
 - In plan.json each model maps to [byte offset, material name list]. For each material, geometry.bin holds two little-endian int32 counts V,F followed by separate float32 arrays of V positions (3), normals (3), tangents (4), UVs (2), colors (4), then 3F int32 indices already flipped for Godot. Use ArrayMesh. Each group is [section, model, cellX, cellZ, endDistance, castShadow, startDistance, byteOffset, count]. Each transforms.bin record is a row-major 3 × 4 transform plus four custom floats, matching a 3D MultiMesh with custom data. Use byte offsets. Do not transpose the rows twice.
 - height.bin stores 433 × 433 row-major float32 heights along +Z at 0.125 m. The baker makes a centred triangle mesh so collision matches the terrain and normals. wood.bin and stone.bin are flat triangle vertex triples. Use backface-aware concave ground tests. Physics cylinders are [kind, flattened transform, radius and height, surface]. The ground color channels store tread, turf, leaf litter and wetness. The surface map covers ±32 m. Forest/scenes/grove.tscn is the entry point. .build/api.json contains a runtime property dump for this engine version.
-- Licenses still need a distribution manifest. See the Poly Haven license, ambientCG Moss002, Godot MIT and bundled notices. CC0 step and creek sources come via StarKnightt/island and forest via BrenoBertucci/Terrarium. Source URLs are in ArtSource/Audio/sources.json. Boughs.wav is an original generated sound. Do not publish private generation data.
+- License documentation and the source manifest are in `Docs` and the distribution copy. CC0 steps and creek audio come through StarKnightt/island and the forest bed through BrenoBertucci/Terrarium. Source URLs are in `ArtSource/Audio/sources.json`. `Boughs.wav` is an original generated sound. Keep private generation data local.
 
 ## Resume from PowerShell
 
@@ -43,12 +43,7 @@ nvidia-smi -L
 
 If authoring inputs change, regenerate with the relevant stage only. Mesh extraction is `& $blender --background --factory-startup --python-exit-code 1 --python Tools\specimens.py`. The assembly rebuild is `& $py Tools\assemble.py`. To refresh changed runtime assets, run `& $godot --headless --path Forest --import`, `& $py Tools\import_profiles.py`, and the import command again. The metadata download and mesh pipeline have already run. The Windows export templates live in .build/engine/editor_data/export_templates/4.8.stable. The current executable and scene do not need rebuilding for documentation, captures or a counter-only fix.
 
-## Remaining work in order
-
-1. M8. Validate the High GPU utilization counter and review actual screenshots from the standalone build. Frame timing and input verification are complete.
-2. M9. Verify the source manifest, write the README, asset and audio credits, and the performance report. Populate Screenshots and the distribution folder with the chosen release documentation and evidence. Check links, hashes, and the editable project, then update PLAN.md, PROGRESS.md and this handoff.
-
-## Live checkpoint
+## Previous release checkpoint
 
 ### Verified at the pause
 
@@ -88,3 +83,23 @@ Get-ChildItem -LiteralPath $capture -Filter '*.png'
 Success means a zero exit code, six 1920 × 1080 PNGs, a High RTX 4050 startup log and no warnings or errors. After fixing the High counter aggregation in the host script, a targeted repeat uses `& .\Tools\Benchmark.ps1 -Quality High -Seconds 24 -Results "$workspace\.build\Release Profiling" -Executable "$workspace\Distribution\Brackenwood\Brackenwood.exe"`. Keep earlier raw files.
 
 For M9 credits, start with ArtSource/Audio/sources.json, the [island credits](https://github.com/StarKnightt/island/blob/master/CREDITS.md) and the [Terrarium credits](https://github.com/BrenoBertucci/Terrarium/blob/main/assets/audio/CREDITS.md). The forest loop uses TinyWorlds, the creek uses Hitrison, leaves use PotatokingXII, grass uses sillygrizzlies, stone uses Phil25, wood uses Anthousai and water steps combine savataivanov with 13FPanska_Marval_Lukas. For art, use the per-set Poly Haven records, the [Poly Haven license](https://polyhaven.com/license) and the [ambientCG license](https://docs.ambientcg.com/license/).
+
+## Release verification resumption
+
+Master is clean at 4e87e0d before release edits. The executable, scene, isolated test JSON, and four-run CSV are present. Filter out-of-range Windows 3D samples during aggregation while preserving raw CSV and memory measurements. Run the 24-second High repeat with `Tools/Benchmark.ps1 -Quality High -Results ".build/Release Profiling" -Executable "Distribution/Brackenwood/Brackenwood.exe"`. Capture the same hash-matched isolated executable in High with the above command, then repeat with `--survey` and `--details` in separate folders. Success requires valid render and timing evidence or a documented device limitation. Independently run `& ./.build/py/Scripts/python.exe Tools/asset_manifest.py` and repeat with `--check` for source verification.
+
+## M8 verified, M9 delivery checks
+
+The release hash is unchanged. Reviewed 25 packaged frames, and the High repeat validated utilization across 21 samples (96.63%), 90.45 FPS, 13.656 ms p99, zero frames past 16.67 ms. The restricted shell produced a Godot certificate store error during graphical capture. All capture modes exited 0 and earlier isolated logs showed no such error. Source manifest generation and read-only verification both passed for 167 files. M9 is active, with README, credits and manifest in place.
+
+Before final packaging, verify a cache-free editable project. Copy Forest into a fresh .build/Source Delivery Check/Forest using `robocopy Forest ".build/Source Delivery Check/Forest" /E /XD .godot` (Robocopy codes below 8 are successful). Use the local Godot console executable with `--headless --path ".build/Source Delivery Check/Forest" --import`, `--headless --path ".build/Source Delivery Check/Forest" -- --verify` and `--headless --path ".build/Source Delivery Check/Forest" --export-release "Windows Desktop" "../Brackenwood-Reexport.exe"`. Verify the re-export with `--headless -- --verify`. Success is a fresh import and export with 71 source and 71 re-export checks. Keep the tested original EXE as the delivery binary. Master remains at 4e87e0d with local project and documentation changes.
+
+## Final delivery checkpoint
+
+M9 passed. Launch `Distribution/Brackenwood/Brackenwood.exe` or open `Forest/project.godot` with Godot 4.8 stable. The release folder includes its own README, benchmark script, credits, Godot notices, source manifest, measured results and eight 1080p High screenshots. The repository README links to these deliverables and explains source builds. The original tested executable was kept. Its SHA-256 remains `f3d036860291786cf81c45174ce570c2de6648187307df8732389dfb5f2830c9`.
+
+The fresh source check is under `.build/Source Delivery Check`. Import and export completed. The source and re-export each passed 71 headless checks with zero failures. The re-export is a separate 444,200,824-byte validation artifact. The only logged engine error was the certificate-store access message from the restricted shell. The original packaged test passed 92 graphical checks. Blender 5.1.2 opened 77 objects and resolved all 61 external images. Assembly verification, the 167-file source manifest, local documentation links, screenshot dimensions and provenance, benchmark records and package copies passed.
+
+The remaining caveats are documented in `Docs/Performance.md`, including the final packaged audio listening limitation and performance coverage limited to the measured laptop and route. `master` remains at `4e87e0d` with local changes to `HANDOFF.md`, `PLAN.md`, `PROGRESS.md`, `Tools/Benchmark.ps1`, and new README, Docs and Screenshots files. The finished package remains local and ignored under Distribution. No build or test process remains active.
+
+There are no pending actions for this milestone plan. To recheck delivery later, run `Get-FileHash -LiteralPath Distribution/Brackenwood/Brackenwood.exe`, `& ./.build/py/Scripts/python.exe Tools/asset_manifest.py --check` and `git status --short --branch --untracked-files=all`. For a new export, follow the repository README and rerun release tests before replacing benchmark evidence.
