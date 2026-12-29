@@ -1,0 +1,22 @@
+{
+ "textures/mud_forest_diff_2k.jpg": {
+  "size": 3683329,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mud_forest/mud_forest_diff_2k.jpg",
+  "md5": "e78c6eae192daae3d00a677a588d1739"
+ },
+ "textures/mud_forest_nor_gl_2k.jpg": {
+  "size": 5909919,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mud_forest/mud_forest_nor_gl_2k.jpg",
+  "md5": "17635ab324ff50542465d7a4284502e3"
+ },
+ "textures/mud_forest_arm_2k.jpg": {
+  "size": 3326167,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mud_forest/mud_forest_arm_2k.jpg",
+  "md5": "5e46adb654cda4ca023f1e983a363a71"
+ },
+ "textures/mud_forest_disp_2k.jpg": {
+  "size": 1623075,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mud_forest/mud_forest_disp_2k.jpg",
+  "md5": "b90acf7295a2de413339fff7e34cbaf9"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "nettle_plant_2k.gltf": {
+  "size": 10450,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/nettle_plant/nettle_plant_2k.gltf",
+  "md5": "b684bcbe68aa98aa7988e3fa3b40ffd1"
+ },
+ "textures/nettle_plant_nor_gl_2k.jpg": {
+  "size": 2356297,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/nettle_plant/nettle_plant_nor_gl_2k.jpg",
+  "md5": "f9c7a2f400685159583a75221e06bfa8"
+ },
+ "nettle_plant.bin": {
+  "size": 956560,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/nettle_plant/nettle_plant.bin",
+  "md5": "975cb59d9f42871bb448de70aeecbc01"
+ },
+ "textures/nettle_plant_diff_2k.jpg": {
+  "size": 1197929,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/nettle_plant/nettle_plant_diff_2k.jpg",
+  "md5": "bd08db8a634d02c12a0cf4f4daac8937"
+ },
+ "textures/nettle_plant_arm_2k.jpg": {
+  "size": 1566589,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/nettle_plant/nettle_plant_arm_2k.jpg",
+  "md5": "dee323f552417bf65614c1f9bbb73214"
+ },
+ "textures/nettle_plant_alpha_2k.png": {
+  "size": 421402,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/nettle_plant/nettle_plant_alpha_2k.png",
+  "md5": "e41081a23ef3480364649e152b0a09b3"
+ }
+}

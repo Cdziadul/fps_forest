@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/solid.gdshader" id="1_r6flj"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/pine_roots_a_c.png" id="2_sdquc"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/pine_roots_a_n.png" id="3_66aj5"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/microclimate.png" id="4_bvbbm"]
+[ext_resource type="Texture2D" path="res://assets/field/irradiance.png" id="5_5dw5o"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_c.png" id="6_xvmk1"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_n.png" id="7_y0egk"]
+
+[resource]
+resource_name = "pine_roots_a"
+render_priority = 0
+shader = ExtResource("1_r6flj")
+shader_parameter/climate = ExtResource("4_bvbbm")
+shader_parameter/light_field = ExtResource("5_5dw5o")
+shader_parameter/has_field = true
+shader_parameter/base_c = ExtResource("2_sdquc")
+shader_parameter/base_n = ExtResource("3_66aj5")
+shader_parameter/moss_c = ExtResource("6_xvmk1")
+shader_parameter/moss_n = ExtResource("7_y0egk")
+shader_parameter/kind = 0

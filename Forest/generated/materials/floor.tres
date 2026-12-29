@@ -1,0 +1,33 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/floor.gdshader" id="1_3wrae"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/microclimate.png" id="2_ldwmf"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/forest_leaves_02_c.png" id="3_cga2y"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/forest_leaves_02_n.png" id="4_t3uk7"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/forest_leaves_03_c.png" id="5_riv10"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/forest_leaves_03_n.png" id="6_n86ht"]
+[ext_resource type="Texture2D" path="res://assets/field/irradiance.png" id="7_oc318"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_c.png" id="8_ofpni"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_n.png" id="9_6f273"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/forest_ground_06_c.png" id="10_cjel7"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/forest_ground_06_n.png" id="11_34r1f"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/mud_forest_c.png" id="12_pytt0"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/mud_forest_n.png" id="13_tn87q"]
+
+[resource]
+resource_name = "floor"
+render_priority = 0
+shader = ExtResource("1_3wrae")
+shader_parameter/climate = ExtResource("2_ldwmf")
+shader_parameter/light_field = ExtResource("7_oc318")
+shader_parameter/has_field = true
+shader_parameter/duff_c = ExtResource("3_cga2y")
+shader_parameter/duff_n = ExtResource("4_t3uk7")
+shader_parameter/tread_c = ExtResource("10_cjel7")
+shader_parameter/tread_n = ExtResource("11_34r1f")
+shader_parameter/wet_c = ExtResource("12_pytt0")
+shader_parameter/wet_n = ExtResource("13_tn87q")
+shader_parameter/leaves_c = ExtResource("5_riv10")
+shader_parameter/leaves_n = ExtResource("6_n86ht")
+shader_parameter/moss_c = ExtResource("8_ofpni")
+shader_parameter/moss_n = ExtResource("9_6f273")

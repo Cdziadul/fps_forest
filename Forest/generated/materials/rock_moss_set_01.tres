@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/solid.gdshader" id="1_v504j"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/rock_moss_set_01_c.png" id="2_2yh0v"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/rock_moss_set_01_n.png" id="3_dhxbs"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/microclimate.png" id="4_10upv"]
+[ext_resource type="Texture2D" path="res://assets/field/irradiance.png" id="5_dhf7y"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_c.png" id="6_xrw1n"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_n.png" id="7_0br17"]
+
+[resource]
+resource_name = "rock_moss_set_01"
+render_priority = 0
+shader = ExtResource("1_v504j")
+shader_parameter/climate = ExtResource("4_10upv")
+shader_parameter/light_field = ExtResource("5_dhf7y")
+shader_parameter/has_field = true
+shader_parameter/base_c = ExtResource("2_2yh0v")
+shader_parameter/base_n = ExtResource("3_dhxbs")
+shader_parameter/moss_c = ExtResource("6_xrw1n")
+shader_parameter/moss_n = ExtResource("7_0br17")
+shader_parameter/kind = 2

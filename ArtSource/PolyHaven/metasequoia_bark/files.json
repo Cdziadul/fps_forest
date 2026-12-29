@@ -1,0 +1,22 @@
+{
+ "textures/metasequoia_bark_diff_2k.jpg": {
+  "size": 3320249,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metasequoia_bark/metasequoia_bark_diff_2k.jpg",
+  "md5": "9bfd27d222c7600e1509d4f0207cfaad"
+ },
+ "textures/metasequoia_bark_nor_gl_2k.jpg": {
+  "size": 4310872,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metasequoia_bark/metasequoia_bark_nor_gl_2k.jpg",
+  "md5": "ff9dd97e67c0c66d651ac70f9703c4e4"
+ },
+ "textures/metasequoia_bark_arm_2k.jpg": {
+  "size": 2904756,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metasequoia_bark/metasequoia_bark_arm_2k.jpg",
+  "md5": "8f2cd565a56d31a5850d7ec5237d584e"
+ },
+ "textures/metasequoia_bark_disp_2k.jpg": {
+  "size": 1067115,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metasequoia_bark/metasequoia_bark_disp_2k.jpg",
+  "md5": "31d72af45fc8961946b601e143bd669d"
+ }
+}

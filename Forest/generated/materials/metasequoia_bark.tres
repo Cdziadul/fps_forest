@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/solid.gdshader" id="1_6jf5l"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/metasequoia_bark_c.png" id="2_i8hw3"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/metasequoia_bark_n.png" id="3_b3qaf"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/microclimate.png" id="4_rxqe5"]
+[ext_resource type="Texture2D" path="res://assets/field/irradiance.png" id="5_no03n"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_c.png" id="6_jj2jn"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_n.png" id="7_vtk0o"]
+
+[resource]
+resource_name = "metasequoia_bark"
+render_priority = 0
+shader = ExtResource("1_6jf5l")
+shader_parameter/climate = ExtResource("4_rxqe5")
+shader_parameter/light_field = ExtResource("5_no03n")
+shader_parameter/has_field = true
+shader_parameter/base_c = ExtResource("2_i8hw3")
+shader_parameter/base_n = ExtResource("3_b3qaf")
+shader_parameter/moss_c = ExtResource("6_jj2jn")
+shader_parameter/moss_n = ExtResource("7_vtk0o")
+shader_parameter/kind = 1

@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/foliage.gdshader" id="1_wguh1"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_01_c.png" id="2_3pljh"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_01_n.png" id="3_yoh1s"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/microclimate.png" id="4_1r57m"]
+[ext_resource type="Texture2D" path="res://assets/field/irradiance.png" id="5_28xyg"]
+
+[resource]
+resource_name = "moss_01"
+render_priority = 0
+shader = ExtResource("1_wguh1")
+shader_parameter/climate = ExtResource("4_1r57m")
+shader_parameter/light_field = ExtResource("5_28xyg")
+shader_parameter/has_field = true
+shader_parameter/base_c = ExtResource("2_3pljh")
+shader_parameter/base_n = ExtResource("3_yoh1s")
+shader_parameter/style = 6

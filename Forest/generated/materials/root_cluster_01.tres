@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/solid.gdshader" id="1_lcbgc"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/root_cluster_01_c.png" id="2_afl2c"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/root_cluster_01_n.png" id="3_yysjy"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/microclimate.png" id="4_cdyay"]
+[ext_resource type="Texture2D" path="res://assets/field/irradiance.png" id="5_rxjj8"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_c.png" id="6_j0nam"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_n.png" id="7_m3omm"]
+
+[resource]
+resource_name = "root_cluster_01"
+render_priority = 0
+shader = ExtResource("1_lcbgc")
+shader_parameter/climate = ExtResource("4_cdyay")
+shader_parameter/light_field = ExtResource("5_rxjj8")
+shader_parameter/has_field = true
+shader_parameter/base_c = ExtResource("2_afl2c")
+shader_parameter/base_n = ExtResource("3_yysjy")
+shader_parameter/moss_c = ExtResource("6_j0nam")
+shader_parameter/moss_n = ExtResource("7_m3omm")
+shader_parameter/kind = 0

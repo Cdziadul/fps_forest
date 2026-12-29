@@ -1,0 +1,22 @@
+{
+ "textures/bark_brown_02_diff_2k.jpg": {
+  "size": 2356592,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_brown_02/bark_brown_02_diff_2k.jpg",
+  "md5": "11a2a6039bb5b93f12dcf1689838545b"
+ },
+ "textures/bark_brown_02_nor_gl_2k.jpg": {
+  "size": 3707907,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_brown_02/bark_brown_02_nor_gl_2k.jpg",
+  "md5": "39db6c4574fb58de1ad164442e9d6287"
+ },
+ "textures/bark_brown_02_arm_2k.jpg": {
+  "size": 849538,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_brown_02/bark_brown_02_arm_2k.jpg",
+  "md5": "5ff81ced228cdbf328a603263ab6d76d"
+ },
+ "textures/bark_brown_02_disp_2k.jpg": {
+  "size": 534990,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_brown_02/bark_brown_02_disp_2k.jpg",
+  "md5": "03119b2b95dc7e8e8821cbccc2d1e5e4"
+ }
+}

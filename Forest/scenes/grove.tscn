@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/grove.gd" id="1_grove"]
+[ext_resource type="PackedScene" path="res://generated/woods.scn" id="2_woods"]
+[ext_resource type="Script" path="res://scripts/walker.gd" id="3_walker"]
+[ext_resource type="Script" path="res://scripts/soundscape.gd" id="4_audio"]
+
+[sub_resource type="CapsuleShape3D" id="Capsule"]
+radius = 0.305
+height = 1.77
+
+[node name="Brackenwood" type="Node3D"]
+script = ExtResource("1_grove")
+
+[node name="Sky" type="WorldEnvironment" parent="."]
+
+[node name="Morning" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-26.2, 140.71, 0)
+shadow_enabled = true
+
+[node name="Woodland" parent="." instance=ExtResource("2_woods")]
+
+[node name="Walker" type="CharacterBody3D" parent="."]
+script = ExtResource("3_walker")
+position = Vector3(-3.4, 1.87, 18.7)
+rotation_degrees = Vector3(0,-15.5,0)
+floor_snap_length = 0.42
+floor_max_angle = 0.925
+floor_constant_speed = true
+
+[node name="Body" type="CollisionShape3D" parent="Walker"]
+position = Vector3(0, 0.885, 0)
+shape = SubResource("Capsule")
+
+[node name="Eye" type="Camera3D" parent="Walker"]
+position = Vector3(0,1.64,0)
+rotation_degrees = Vector3(-3,0,0)
+current = true
+fov = 64.0
+near = 0.045
+far = 154.0
+
+[node name="Soundscape" type="Node3D" parent="."]
+script = ExtResource("4_audio")

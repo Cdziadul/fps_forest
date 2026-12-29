@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/solid.gdshader" id="1_mgtkq"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/dead_tree_trunk_02_c.png" id="2_5eq5o"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/dead_tree_trunk_02_n.png" id="3_w74l5"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/microclimate.png" id="4_ipa08"]
+[ext_resource type="Texture2D" path="res://assets/field/irradiance.png" id="5_tp6qk"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_c.png" id="6_mno1s"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_n.png" id="7_u206j"]
+
+[resource]
+resource_name = "dead_tree_trunk_02"
+render_priority = 0
+shader = ExtResource("1_mgtkq")
+shader_parameter/climate = ExtResource("4_ipa08")
+shader_parameter/light_field = ExtResource("5_tp6qk")
+shader_parameter/has_field = true
+shader_parameter/base_c = ExtResource("2_5eq5o")
+shader_parameter/base_n = ExtResource("3_w74l5")
+shader_parameter/moss_c = ExtResource("6_mno1s")
+shader_parameter/moss_n = ExtResource("7_u206j")
+shader_parameter/kind = 3

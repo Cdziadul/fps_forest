@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/foliage.gdshader" id="1_0gf4w"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/shrub_02_c.png" id="2_qwxbd"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/shrub_02_n.png" id="3_4lnow"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/microclimate.png" id="4_5hpv0"]
+[ext_resource type="Texture2D" path="res://assets/field/irradiance.png" id="5_vfv6h"]
+
+[resource]
+resource_name = "shrub_02"
+render_priority = 0
+shader = ExtResource("1_0gf4w")
+shader_parameter/climate = ExtResource("4_5hpv0")
+shader_parameter/light_field = ExtResource("5_vfv6h")
+shader_parameter/has_field = true
+shader_parameter/base_c = ExtResource("2_qwxbd")
+shader_parameter/base_n = ExtResource("3_4lnow")
+shader_parameter/style = 5

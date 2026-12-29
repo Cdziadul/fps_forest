@@ -1,0 +1,22 @@
+{
+ "textures/knotted_pine_bark_diff_2k.jpg": {
+  "size": 3243094,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/knotted_pine_bark/knotted_pine_bark_diff_2k.jpg",
+  "md5": "846ccc02bcc512c2b43cb2c8a7654d00"
+ },
+ "textures/knotted_pine_bark_nor_gl_2k.jpg": {
+  "size": 5401498,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/knotted_pine_bark/knotted_pine_bark_nor_gl_2k.jpg",
+  "md5": "98cefbdb43d7a2268e53cf07b3259f95"
+ },
+ "textures/knotted_pine_bark_arm_2k.jpg": {
+  "size": 3396911,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/knotted_pine_bark/knotted_pine_bark_arm_2k.jpg",
+  "md5": "8699c8a60d4ad79afc24e07bc0482b25"
+ },
+ "textures/knotted_pine_bark_disp_2k.jpg": {
+  "size": 1086381,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/knotted_pine_bark/knotted_pine_bark_disp_2k.jpg",
+  "md5": "a15be8c7f64a427d45f432074e992ae4"
+ }
+}

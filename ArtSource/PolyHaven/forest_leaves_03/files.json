@@ -1,0 +1,22 @@
+{
+ "textures/forest_leaves_03_diff_2k.jpg": {
+  "size": 3404048,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_leaves_03/forest_leaves_03_diff_2k.jpg",
+  "md5": "61ef4565d2801ab0b8bab48ae4cca022"
+ },
+ "textures/forest_leaves_03_nor_gl_2k.jpg": {
+  "size": 5277984,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_leaves_03/forest_leaves_03_nor_gl_2k.jpg",
+  "md5": "61d078ce8d908ca9874e5185a3c938c7"
+ },
+ "textures/forest_leaves_03_arm_2k.jpg": {
+  "size": 3600385,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_leaves_03/forest_leaves_03_arm_2k.jpg",
+  "md5": "0eb313aa1982678ef1ef01577f99dc6a"
+ },
+ "textures/forest_leaves_03_disp_2k.jpg": {
+  "size": 1143011,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_leaves_03/forest_leaves_03_disp_2k.jpg",
+  "md5": "61841b278a4e97fa0919c53e6e72a8c0"
+ }
+}

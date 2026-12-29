@@ -1,0 +1,32 @@
+{
+ "shrub_02_2k.gltf": {
+  "size": 8083,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/shrub_02/shrub_02_2k.gltf",
+  "md5": "bbfba4bf08416fe5f61b827be9474cd6"
+ },
+ "shrub_02.bin": {
+  "size": 758692,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/shrub_02/shrub_02.bin",
+  "md5": "683b5475238310899eac1458520903e6"
+ },
+ "textures/shrub_02_arm_2k.jpg": {
+  "size": 1039322,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_02/shrub_02_arm_2k.jpg",
+  "md5": "24991af167d016ff6c71a59c140b22e7"
+ },
+ "textures/shrub_02_nor_gl_2k.jpg": {
+  "size": 1667532,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_02/shrub_02_nor_gl_2k.jpg",
+  "md5": "056418e8291602db325a5741ace9b14e"
+ },
+ "textures/shrub_02_diff_2k.jpg": {
+  "size": 1319985,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_02/shrub_02_diff_2k.jpg",
+  "md5": "c236bcd930367aa3a96efa01e0e503be"
+ },
+ "textures/shrub_02_alpha_2k.png": {
+  "size": 198771,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/shrub_02/shrub_02_alpha_2k.png",
+  "md5": "315b0231f87e4f3aad07f1493a79bcb9"
+ }
+}

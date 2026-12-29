@@ -1,0 +1,32 @@
+{
+ "moss_01_2k.gltf": {
+  "size": 18481,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/moss_01/moss_01_2k.gltf",
+  "md5": "2a4fd6d96cbe0bbc3f65a657df64ad94"
+ },
+ "textures/moss_01_nor_gl_2k.jpg": {
+  "size": 1632699,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/moss_01/moss_01_nor_gl_2k.jpg",
+  "md5": "96db55f825bbaefa2ded5c8d1cc6abbe"
+ },
+ "textures/moss_01_diff_2k.jpg": {
+  "size": 511727,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/moss_01/moss_01_diff_2k.jpg",
+  "md5": "268c4ea561fa189fead481250ab5835c"
+ },
+ "textures/moss_01_arm_2k.jpg": {
+  "size": 1095803,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/moss_01/moss_01_arm_2k.jpg",
+  "md5": "427fabe137e96a5e9f9087fc2220407c"
+ },
+ "moss_01.bin": {
+  "size": 7260,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/moss_01/moss_01.bin",
+  "md5": "cdb092878a81b3208a162d79546892fe"
+ },
+ "textures/moss_01_alpha_2k.png": {
+  "size": 167941,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/moss_01/moss_01_alpha_2k.png",
+  "md5": "838476c334c1c70807d9c3b999b81186"
+ }
+}

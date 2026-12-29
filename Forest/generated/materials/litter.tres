@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/foliage.gdshader" id="1_o1c0u"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/litter_c.png" id="2_dlsle"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/fern_02_n.png" id="3_1ksbg"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/microclimate.png" id="4_pgbne"]
+[ext_resource type="Texture2D" path="res://assets/field/irradiance.png" id="5_dwcvu"]
+
+[resource]
+resource_name = "litter"
+render_priority = 0
+shader = ExtResource("1_o1c0u")
+shader_parameter/climate = ExtResource("4_pgbne")
+shader_parameter/light_field = ExtResource("5_dwcvu")
+shader_parameter/has_field = true
+shader_parameter/base_c = ExtResource("2_dlsle")
+shader_parameter/base_n = ExtResource("3_1ksbg")
+shader_parameter/style = 4

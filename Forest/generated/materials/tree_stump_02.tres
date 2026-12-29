@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/solid.gdshader" id="1_fifho"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/tree_stump_02_c.png" id="2_lmv52"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/tree_stump_02_n.png" id="3_3lu0t"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/microclimate.png" id="4_2kjp1"]
+[ext_resource type="Texture2D" path="res://assets/field/irradiance.png" id="5_w8hys"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_c.png" id="6_ron58"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_n.png" id="7_ubw5r"]
+
+[resource]
+resource_name = "tree_stump_02"
+render_priority = 0
+shader = ExtResource("1_fifho")
+shader_parameter/climate = ExtResource("4_2kjp1")
+shader_parameter/light_field = ExtResource("5_w8hys")
+shader_parameter/has_field = true
+shader_parameter/base_c = ExtResource("2_lmv52")
+shader_parameter/base_n = ExtResource("3_3lu0t")
+shader_parameter/moss_c = ExtResource("6_ron58")
+shader_parameter/moss_n = ExtResource("7_ubw5r")
+shader_parameter/kind = 4

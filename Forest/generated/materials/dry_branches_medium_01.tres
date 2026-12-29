@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/solid.gdshader" id="1_c4c2n"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/dry_branches_medium_01_c.png" id="2_jjcxk"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/dry_branches_medium_01_n.png" id="3_vbkre"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/microclimate.png" id="4_wdcqq"]
+[ext_resource type="Texture2D" path="res://assets/field/irradiance.png" id="5_gr56w"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_c.png" id="6_2wc1m"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_n.png" id="7_3ttpe"]
+
+[resource]
+resource_name = "dry_branches_medium_01"
+render_priority = 0
+shader = ExtResource("1_c4c2n")
+shader_parameter/climate = ExtResource("4_wdcqq")
+shader_parameter/light_field = ExtResource("5_gr56w")
+shader_parameter/has_field = true
+shader_parameter/base_c = ExtResource("2_jjcxk")
+shader_parameter/base_n = ExtResource("3_vbkre")
+shader_parameter/moss_c = ExtResource("6_2wc1m")
+shader_parameter/moss_n = ExtResource("7_3ttpe")
+shader_parameter/kind = 0

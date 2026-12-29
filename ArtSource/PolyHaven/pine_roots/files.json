@@ -1,0 +1,42 @@
+{
+ "pine_roots_2k.gltf": {
+  "size": 5161,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/pine_roots/pine_roots_2k.gltf",
+  "md5": "1e01e390309f32319d4f0fc4be4be93b"
+ },
+ "textures/pine_roots_b_arm_2k.jpg": {
+  "size": 3282054,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_roots/pine_roots_b_arm_2k.jpg",
+  "md5": "18ce29a75cb83825f403fe0d25ed58e5"
+ },
+ "textures/pine_roots_b_nor_gl_2k.jpg": {
+  "size": 5333614,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_roots/pine_roots_b_nor_gl_2k.jpg",
+  "md5": "1f44897be53be2c1b493d477db6eb55b"
+ },
+ "pine_roots.bin": {
+  "size": 3753376,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/pine_roots/pine_roots.bin",
+  "md5": "55ca478cc9135baa10be976931ee57a7"
+ },
+ "textures/pine_roots_a_diff_2k.jpg": {
+  "size": 2866543,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_roots/pine_roots_a_diff_2k.jpg",
+  "md5": "83873e50eb9e2259a11c8301767c3e78"
+ },
+ "textures/pine_roots_a_nor_gl_2k.jpg": {
+  "size": 5376324,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_roots/pine_roots_a_nor_gl_2k.jpg",
+  "md5": "6e305cdaa55bd180fb0d0f0077957bb0"
+ },
+ "textures/pine_roots_a_arm_2k.jpg": {
+  "size": 3248573,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_roots/pine_roots_a_arm_2k.jpg",
+  "md5": "3ece65dc9f02287832fab66b0b628c53"
+ },
+ "textures/pine_roots_b_diff_2k.jpg": {
+  "size": 2855036,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_roots/pine_roots_b_diff_2k.jpg",
+  "md5": "2f7c187bed5d0547bcc7bb6caee1f386"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "textures/roots_diff_2k.jpg": {
+  "size": 3817494,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roots/roots_diff_2k.jpg",
+  "md5": "a52f05696f34e732789226166d589d8b"
+ },
+ "textures/roots_nor_gl_2k.jpg": {
+  "size": 5661872,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roots/roots_nor_gl_2k.jpg",
+  "md5": "fcb0d8fe109a776fa15fa3709ee7dbde"
+ },
+ "textures/roots_arm_2k.jpg": {
+  "size": 3458178,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roots/roots_arm_2k.jpg",
+  "md5": "948118c40cc07b3efde3070d50b2cc3e"
+ },
+ "textures/roots_disp_2k.jpg": {
+  "size": 1089314,
+  "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roots/roots_disp_2k.jpg",
+  "md5": "c9b2ed472e2a87d6c4e18a44fb996467"
+ }
+}
