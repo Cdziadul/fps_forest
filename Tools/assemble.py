@@ -28,6 +28,8 @@ def assemble():
     moss(scene)
     from undergrowth import Carpet
     Carpet(grove).finish()
+    from deadwood import colonize
+    colonize(scene)
     grove.draw_plan()
     scene.write()
 
@@ -46,7 +48,9 @@ def verify():
                 indices = np.fromfile(geometry, dtype="<i4", count=faces * 3)
                 assert indices.size == faces * 3 and 0 <= indices.min() and indices.max() < count, model
                 triangles[model] += faces
-                if material not in ("floor", "water", "blade"):
+                if material in ("floor", "water", "blade", "bracket"):
+                    assert (ROOT / f"Forest/shaders/{material}.gdshader").is_file(), material
+                else:
                     assert (ROOT / f"Forest/assets/surfaces/{material}_c.png").is_file(), material
         assert not geometry.read(1), "Unreferenced geometry"
 

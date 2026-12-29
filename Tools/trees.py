@@ -3,6 +3,10 @@ from geometry import *
 import random
 from functools import lru_cache
 
+# Keep the bole's centre line, in metres, for matching collision to the
+# actual lean of each specimen. Crown cards are never used for collision.
+STEMS={}
+
 def tube(path,radii,sides,material,seed=0,root=False,stretch=1.0,main=False,cap=False):
     mid=np.array(path,dtype='f')
     r=np.array(radii,dtype='f')[:,None]
@@ -109,6 +113,7 @@ def species(kind,variant,lod):
     sides=([16,8,5] if broad else [44,16,7])[lod]
     if snag:sides=[30,11,7][lod]
     bole=tube([center(y) for y in rings],[rad(y) for y in rings],sides,skin,offset,main=True,stretch=u(2.18,3.3) if not broad else 1.66,cap=snag)
+    STEMS[kind,variant,lod]=np.array([[y,*center(y),rad(y)] for y in rings])
     if snag:
         rows=len(rings)
         delta=np.array([u(-.85,.43) for _ in range(sides)])
@@ -117,6 +122,7 @@ def species(kind,variant,lod):
         bole.v[rows*(sides+1):rows*(sides+1)+sides,1]+=delta[:-1]
     wood=[bole]
     crowns=[]
+    sun_sprays=[]
     # Ground-following roots are authored separately in world space.
     if not broad:
         # Broken lower branch collars with occasional long bleached forks.
@@ -172,14 +178,18 @@ def species(kind,variant,lod):
                 end=q+direction*.58
                 grade=0 if lod==0 and i%4==0 else 1
                 width=length*u(.44,.78)+.30
-                crowns.append(spray(start,end,width,side,u(-.53,.53),dip,'fir',rd.randrange(4),hue,grade))
+                # Split out a few complete shoots, not random individual
+                # triangles. Their moving silhouettes break up light in the
+                # sun window without closing the opening over the valley.
+                needles=sun_sprays if lod<2 and (i+3*variant)%7==2 else crowns
+                needles.append(spray(start,end,width,side,u(-.53,.53),dip,'fir',rd.randrange(4),hue,grade))
                 repeats=2 if lod==0 else 1 if lod==1 else 1
                 for j in range(repeats):
                     sign=(-1 if j%2==0 else 1)
                     t0=u(.44,.76) if j<2 else u(.64,.92)
                     root=(1-t0)*p+t0*q-UP*dip*(4*t0*(1-t0))
                     tip=root+direction*length*u(.19,.5)+side*width*u(.18,.54)*sign+UP*u(-.75,.85)
-                    crowns.append(spray(root,tip,width*u(.45,.77),side,sign*u(.5,1.26),dip*.47,'fir',rd.randrange(4),hue,1))
+                    needles.append(spray(root,tip,width*u(.45,.77),side,sign*u(.5,1.26),dip*.47,'fir',rd.randrange(4),hue,1))
     else:
         # Spreading understory trees, forked high enough to preserve eye-level views.
         for j in range([16,13,9][lod]):
@@ -211,6 +221,7 @@ def species(kind,variant,lod):
                     crowns.append(spray(start+turn*.32,e,u(.87,1.67),side,u(-1.17,1.17),u(-.23,.36),'alder',rd.randrange(4),u(.36,.96),0 if lod==0 and k%3==0 else 1))
     parts=[combine(wood)]
     if crowns:parts.append(combine(crowns))
+    if sun_sprays:parts.append(combine(sun_sprays))
     return parts
 
 def register_trees(scene):

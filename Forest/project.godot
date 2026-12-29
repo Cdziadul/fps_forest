@@ -3,6 +3,8 @@ config_version=5
 
 [application]
 config/name="Brackenwood"
+config/version="0.1.0"
+config/icon="res://brackenwood.svg"
 run/main_scene="res://scenes/grove.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 boot_splash/show_image=false
@@ -14,7 +16,7 @@ window/size/viewport_height=1080
 window/size/mode=0
 window/size/window_width_override=1280
 window/size/window_height_override=720
-window/vsync/vsync_mode=0
+window/vsync/vsync_mode=1
 
 [rendering]
 rendering_device/driver.windows="vulkan"

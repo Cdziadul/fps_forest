@@ -27,7 +27,7 @@ def trace_geometry(density=.19, radius=55, seed=8):
             meshes[name]=surfaces
     vs=[]; fs=[]; count=0
     for section,model,cx,cz,end,shadow,start,offset,n in plan['groups']:
-        if section not in ('OldGrowth','Talus','Deadfall','Buttress','Saplings','Land','Canopy'):continue
+        if section not in ('OldGrowth','Talus','Deadfall','Buttress','Saplings','Land','Canopy','SunSprays','TrailRoots'):continue
         if not shadow and section != 'Land':continue
         for rec in xforms[offset//64:offset//64+n]:
             xf=rec[:12].reshape(3,4)

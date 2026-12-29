@@ -6,6 +6,7 @@ const ACCEL := 8.8
 const BRAKE := 11.5
 const EYE_LEVEL := 1.64
 const SENSITIVITY := .00216
+const TEST_DEVICE := -53
 const INPUT_KEYS := {"west":KEY_A,"east":KEY_D,"north":KEY_W,"south":KEY_S}
 const FOOT_MASK := preload("res://assets/field/surfaces.png")
 var footmap: Image
@@ -14,6 +15,8 @@ var testing := false
 var stride := .29
 var travelled := 0.
 var view_height := 0.
+var prior_eye := Vector3.ZERO
+var current_eye := Vector3.ZERO
 var last_ground := "leaves"
 var grounded_frames := 0
 var simulated_axes := Vector2.ZERO
@@ -35,7 +38,9 @@ func _ready() -> void:
 
 func reset_camera() -> void:
 	view_height = global_position.y+EYE_LEVEL
-	camera.position.y = EYE_LEVEL
+	current_eye = global_position+Vector3.UP*EYE_LEVEL
+	prior_eye = current_eye
+	camera.position = Vector3.UP*EYE_LEVEL
 	stride = .29
 	velocity = Vector3.ZERO
 	grounded_frames = 0
@@ -45,11 +50,11 @@ func look(delta_pixels: Vector2) -> void:
 	camera.rotation.x = clampf(camera.rotation.x-delta_pixels.y*SENSITIVITY,-1.43,1.49)
 
 func _input(event: InputEvent) -> void:
-	if not enabled or testing:
+	if not enabled or (testing and event.device!=TEST_DEVICE):
 		return
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if event is InputEventMouseMotion and (testing or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED):
 		look(event.screen_relative)
-	if event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	if not testing and event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _notification(what: int) -> void:
@@ -137,4 +142,11 @@ func _physics_process(delta: float) -> void:
 		grounded_frames = 0
 	var target := global_position.y+EYE_LEVEL
 	view_height = clampf(lerpf(view_height,target,1.-exp(-13.2*delta)),target-.19,target+.15)
-	camera.position.y = view_height-global_position.y
+	prior_eye = current_eye
+	current_eye = Vector3(global_position.x,view_height,global_position.z)
+
+func _process(_delta: float) -> void:
+	if not enabled: return
+	# Interpolate only translation. The capsule and footsteps advance at
+	# physics rate, while mouse rotation remains immediate on fast displays.
+	camera.global_position = prior_eye.lerp(current_eye,Engine.get_physics_interpolation_fraction())

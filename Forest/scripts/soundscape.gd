@@ -105,5 +105,10 @@ func close_mix() -> void:
 	await fade.finished
 	for player in bed+boots+[stream]:
 		player.stop()
-	# The audio thread releases pending playbacks on its next mixes.
-	await get_tree().create_timer(.110).timeout
+	# The mixer runs in real time, even when --fixed-fps advances a whole
+	# simulation second in a few milliseconds. Give it time to retire voices.
+	var deadline := Time.get_ticks_msec() + 110
+	while Time.get_ticks_msec() < deadline:
+		if DisplayServer.get_name() == "headless":
+			OS.delay_msec(4)
+		await get_tree().process_frame

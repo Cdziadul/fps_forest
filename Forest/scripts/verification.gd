@@ -27,11 +27,43 @@ func point() -> Vector2:
 
 func key(code: Key, down: bool) -> void:
 	var event := InputEventKey.new()
+	# Physical actions are bound to the default keyboard. Mark only the
+	# synthetic display shortcuts that would otherwise store a preference.
+	if code>=KEY_F1 and code<=KEY_F4:
+		event.device = actor.TEST_DEVICE
 	event.keycode = code
 	event.physical_keycode = code
 	event.pressed = down
 	Input.parse_input_event(event)
 	Input.flush_buffered_events()
+
+func mouse(relative: Vector2) -> void:
+	var event := InputEventMouseMotion.new()
+	event.device = actor.TEST_DEVICE
+	event.relative = relative
+	event.screen_relative = relative
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+func display_checks() -> void:
+	# Same input path as the normal walk, no writes to the player's preference.
+	var quality = world.quality
+	var first: int = quality.level
+	var sample: MultiMeshInstance3D = world.woodland.get_node("Sedges").get_child(0)
+	var initial := Vector2(sample.visibility_range_end, sample.multimesh.visible_instance_count)
+	var view := get_viewport()
+	for level in [0,3,1,2,first]:
+		var code: Key = (KEY_F1+level) as Key
+		key(code,true)
+		key(code,false)
+		await RenderingServer.frame_post_draw
+		check(quality.level==level,"Preset key "+str(level+1))
+		check(is_equal_approx(view.scaling_3d_scale,quality.SCALE[level]),"Render scale "+str(level))
+		check(view.use_taa==(level<2) and world.env.ssao_enabled==(level>=1) and world.env.ssil_enabled==(level>=2),"Antialiasing and AO "+str(level))
+		check(world.sun.directional_shadow_max_distance==quality.SHADOW_EXTENT[level],"Shadow distance "+str(level))
+	var final_state := Vector2(sample.visibility_range_end, sample.multimesh.visible_instance_count)
+	check(initial.is_equal_approx(final_state),"Restore original vegetation range and coverage")
+	print("DISPLAY | tested F1, F4, F2, F3 and restored ",quality.NAMES[first])
 
 func touch(from: Vector3, to: Vector3, only: String) -> Dictionary:
 	var query := PhysicsRayQueryParameters3D.create(from,to)
@@ -77,6 +109,8 @@ func run(main) -> void:
 		await record_mix()
 		return
 	await ticks(32)
+	if world.field:
+		await display_checks()
 	check(actor.is_on_floor(),"Grounded at spawn")
 	check(mixer.step_count==0,"No steps while idle")
 	check(mixer.bed.size()==3 and mixer.bank.size()==5,"All audio layers and surfaces")
@@ -94,9 +128,9 @@ func run(main) -> void:
 	mixer.surfaces.clear()
 	mixer.step_count=0
 	var yaw: float = actor.rotation.y
-	actor.look(Vector2(210,5000))
+	mouse(Vector2(210,5000))
 	check(absf(actor.rotation.y-yaw+.4536)<.001 and absf(world.eye.rotation.x+1.43)<.001,"Mouse yaw and downward clamp")
-	actor.look(Vector2(-210,-5000))
+	mouse(Vector2(-210,-5000))
 	check(absf(world.eye.rotation.x-1.49)<.001,"Upward clamp")
 	for pair in [[KEY_W,Vector2.UP],[KEY_A,Vector2.LEFT],[KEY_S,Vector2.DOWN],[KEY_D,Vector2.RIGHT]]:
 		world._place(0)
@@ -189,7 +223,7 @@ func run(main) -> void:
 		check(actor.is_on_floor() and actor.position.distance_to(world.views[i][1])<.18,"Stable view "+str(i))
 	print("VERIFY | ",passed," passed | ",failures.size()," failed | ",failures)
 	if not failures.is_empty():
-		get_tree().quit(1)
+		world.exit_app(1)
 		return
 	print("VERIFY | sending Escape to the normal exit handler")
 	key(KEY_ESCAPE,true)

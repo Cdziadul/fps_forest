@@ -114,37 +114,41 @@ func _setup_sky() -> void:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("dce8f4")
 	env.ambient_light_sky_contribution = .14
-	env.ambient_light_energy = .90
+	env.ambient_light_energy = 1.025
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.tonemap_exposure = 1.03
 	env.tonemap_white = 5.0
 	env.adjustment_enabled = true
-	env.adjustment_saturation = .93
-	env.adjustment_contrast = 1.03
+	env.adjustment_saturation = .915
+	env.adjustment_contrast = 1.018
 	env.ssao_enabled = true
 	env.ssao_radius = 1.08
-	env.ssao_intensity = 2.42
+	env.ssao_intensity = 2.28
 	env.ssao_power = 1.57
 	env.ssao_detail = .64
 	env.ssao_light_affect = .26
+	env.ssil_radius = 2.45
+	env.ssil_intensity = .86
+	env.ssil_sharpness = .89
+	env.ssil_normal_rejection = 1.
 	env.fog_enabled = true
-	env.fog_density = .0055
+	env.fog_density = .0045
 	env.fog_light_color = Color("a3b8c4")
 	env.fog_light_energy = .49
 	env.fog_aerial_perspective = .07
 	env.fog_sun_scatter = .06
 	env.fog_sky_affect = .12
 	env.volumetric_fog_enabled = true
-	env.volumetric_fog_density = .0054
+	env.volumetric_fog_density = .0051
 	env.volumetric_fog_albedo = Color("ccdade")
 	env.volumetric_fog_length = 58.
 	env.volumetric_fog_detail_spread = 1.55
-	env.volumetric_fog_anisotropy = .54
+	env.volumetric_fog_anisotropy = .51
 	env.volumetric_fog_ambient_inject = .08
 	env.volumetric_fog_sky_affect = .38
 	env.volumetric_fog_temporal_reprojection_enabled = true
-	env.volumetric_fog_temporal_reprojection_amount = .93
+	env.volumetric_fog_temporal_reprojection_amount = .88
 	env.glow_enabled = true
 	env.glow_intensity = .34
 	env.glow_strength = .86
@@ -178,7 +182,7 @@ func _photos() -> void:
 		Engine.time_scale=0.
 	DirAccess.make_dir_recursive_absolute(folder)
 	var indices: Array = range(views.size()) if options.has("all") else [clampi(int(options.get("view","0")),0,views.size()-1)]
-	if options.has("survey"):
+	if options.has("survey") or options.has("details"):
 		var perimeter := [
 			["07_North",5.125,-22.,8.,-2.],["08_South",-4.5,22.875,180.,-3.],
 			["09_West",-22.625,7.375,-96.,0.],["10_East",23.,1.875,90.,0.],
@@ -187,6 +191,13 @@ func _photos() -> void:
 			["15_Shingle",-3.375,-4.875,70.,-12.],["16_Glade",2.,.75,9.,1.],
 			["17_Morning",.25,8.625,10.,-8.],["18_Bend",10.25,-6.125,-69.,-6.],
 			["19_Headwater",-14.,-9.,87.,-5.],["20_Roots",-3.4,18.7,-32.,-24.]]
+		if options.has("details"):
+			perimeter=[
+				["21_Brackets",-1.25,-3.125,-64.,-15.],
+				["22_Bark",-9.125,-1.50,-133.,-12.],
+				["23_Fronds",-3.875,13.,-60.,-33.],
+				["24_Shoals",1.125,-4.625,86.,-22.],
+				["25_Duff",-3.375,16.125,15.,-52.]]
 		indices=[]
 		for loc in perimeter:
 			var ground:=field.get_pixel(roundi((loc[1]+32.)*8.),roundi((loc[2]+32.)*8.)).a*10.-1.5
@@ -225,9 +236,11 @@ func _photos() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		exit_app()
-	elif not test_mode and event is InputEventKey and event.pressed and not event.echo:
+	elif field and event is InputEventKey and event.pressed and not event.echo:
+		if test_mode and (not options.has("verify") or event.device!=walker.TEST_DEVICE):
+			return
 		if event.keycode>=KEY_F1 and event.keycode<=KEY_F4:
-			quality.apply(event.keycode-KEY_F1,true)
+			quality.apply(event.keycode-KEY_F1,not test_mode)
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:

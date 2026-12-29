@@ -30,7 +30,7 @@ func _material(key: String) -> Material:
 	var mat := ShaderMaterial.new()
 	var shader_name := "solid"
 	var cutout := key in ["fern_02", "shrub_sorrel_01", "shrub_02", "shrub_03", "nettle_plant", "grass_medium_02", "moss_01", "alder", "fir", "litter"]
-	if key == "floor" or key == "water" or key == "blade":
+	if key in ["floor", "water", "blade", "bracket"]:
 		shader_name = key
 	elif cutout:
 		shader_name = "foliage"
@@ -38,6 +38,10 @@ func _material(key: String) -> Material:
 	assert(mat.shader != null, "Missing shader " + shader_name)
 	mat.resource_name = key
 	mat.set_shader_parameter("climate", _tex("microclimate"))
+	if shader_name == "water":
+		mat.set_shader_parameter("flow_map", load("res://assets/field/flow.png"))
+		mat.set_shader_parameter("canopy_map", load("res://assets/field/canopy.png"))
+		mat.set_shader_parameter("reflection_steps", 19)
 	if shader_name == "floor":
 		for entry in [["duff","forest_leaves_02"], ["tread","forest_ground_06"], ["leaves","forest_leaves_03"], ["wet","mud_forest"], ["moss","moss"]]:
 			for channel in ["_c", "_n"]:
@@ -47,7 +51,9 @@ func _material(key: String) -> Material:
 			mat.set_shader_parameter("base" + channel, _tex(key + channel))
 			mat.set_shader_parameter("moss" + channel, _tex("moss" + channel))
 		var kind := 0
-		if "bark" in key: kind = 1
+		if "bark" in key:
+			kind = 1
+			mat.set_shader_parameter("grain_n", _tex("bark_brown_02_n"))
 		if key.begins_with("rock"): kind = 2
 		if key.begins_with("dead_tree"): kind = 3
 		if key.begins_with("tree_stump") or "woodland" in key: kind = 4
@@ -132,6 +138,10 @@ func _instances() -> void:
 		transforms.seek(int(rec[7]))
 		batch.buffer = transforms.get_buffer(batch.instance_count*64).to_float32_array()
 		item.multimesh = batch
+		# Near terrain supports leaves and pebbles just millimetres across.
+		# Defer its first simplification until the details have receded.
+		if group == "Land":
+			item.lod_bias = 2.5
 		item.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if rec[5] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		item.visibility_range_end = rec[4]
 		item.visibility_range_begin = rec[6]

@@ -1,22 +1,24 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://shaders/solid.gdshader" id="1_eq0cy"]
-[ext_resource type="Texture2D" path="res://assets/surfaces/knotted_pine_bark_c.png" id="2_qndke"]
-[ext_resource type="Texture2D" path="res://assets/surfaces/knotted_pine_bark_n.png" id="3_dad4i"]
-[ext_resource type="Texture2D" path="res://assets/surfaces/microclimate.png" id="4_nvwlo"]
-[ext_resource type="Texture2D" path="res://assets/field/irradiance.png" id="5_44g0i"]
-[ext_resource type="Texture2D" path="res://assets/surfaces/moss_c.png" id="6_uhx5l"]
-[ext_resource type="Texture2D" path="res://assets/surfaces/moss_n.png" id="7_lphph"]
+[ext_resource type="Shader" path="res://shaders/solid.gdshader" id="1_qndke"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/knotted_pine_bark_c.png" id="2_dad4i"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/knotted_pine_bark_n.png" id="3_nvwlo"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/microclimate.png" id="4_44g0i"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/bark_brown_02_n.png" id="5_uhx5l"]
+[ext_resource type="Texture2D" path="res://assets/field/irradiance.png" id="6_lphph"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_c.png" id="7_f6x4j"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/moss_n.png" id="8_555o6"]
 
 [resource]
 resource_name = "knotted_pine_bark"
 render_priority = 0
-shader = ExtResource("1_eq0cy")
-shader_parameter/climate = ExtResource("4_nvwlo")
-shader_parameter/light_field = ExtResource("5_44g0i")
+shader = ExtResource("1_qndke")
+shader_parameter/climate = ExtResource("4_44g0i")
+shader_parameter/light_field = ExtResource("6_lphph")
 shader_parameter/has_field = true
-shader_parameter/base_c = ExtResource("2_qndke")
-shader_parameter/base_n = ExtResource("3_dad4i")
-shader_parameter/moss_c = ExtResource("6_uhx5l")
-shader_parameter/moss_n = ExtResource("7_lphph")
+shader_parameter/base_c = ExtResource("2_dad4i")
+shader_parameter/base_n = ExtResource("3_nvwlo")
+shader_parameter/moss_c = ExtResource("7_f6x4j")
+shader_parameter/moss_n = ExtResource("8_555o6")
+shader_parameter/grain_n = ExtResource("5_uhx5l")
 shader_parameter/kind = 1

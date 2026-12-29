@@ -3,6 +3,8 @@ render_mode cull_disabled, depth_draw_never, diffuse_burley, specular_schlick_gg
 #include "res://shaders/woodland.gdshaderinc"
 uniform sampler2D water_depth : hint_depth_texture, repeat_disable, filter_nearest;
 uniform sampler2D behind : hint_screen_texture, repeat_disable, filter_linear;
+uniform sampler2D flow_map : repeat_disable, filter_linear;
+uniform sampler2D canopy_map : repeat_disable, filter_linear;
 uniform int reflection_steps = 19;
 
 void vertex() {
@@ -47,33 +49,64 @@ vec4 bank_reflection(vec3 origin, vec3 dir, mat4 projection) {
 	return vec4(0.);
 }
 
+// Two staggered phases limit the UV deformation to one short interval.
+// A varying current cannot keep stretching the texture during a long walk.
+vec4 carried(vec2 p, vec2 drift, float phase) {
+	float first=fract(phase);
+	float second=fract(phase+.5);
+	float blend=1.-abs(2.*first-1.);
+	return mix(texture(climate,p+drift*(second-.5)+vec2(.19,.28)),
+	           texture(climate,p+drift*(first-.5)),smoothstep(0.,1.,blend));
+}
+
+float sky_visibility(vec3 dir,float x) {
+	// Each strip is a hemisphere traced from just above the water. Blend
+	// neighboring stations to avoid hard changes as the player walks.
+	float u=atan(dir.z,dir.x)/TAU+.5;
+	float elev=asin(clamp(dir.y,0.,1.))*2./PI;
+	float v=(.5+elev*95.)/96.;
+	float station=clamp(x*.5+16.,0.,32.);
+	float current=floor(station);
+	float a=texture(canopy_map,vec2(u,(current+v)/33.)).r;
+	float b=texture(canopy_map,vec2(u,(min(32.,current+1.)+v)/33.)).r;
+	return mix(a,b,fract(station));
+}
+
 void fragment(){
 	vec2 p=wpos.xz;
-	vec2 flow=normalize(vec2(1.,(COLOR.r-.5)*2.86));
-	vec2 a=texture(climate,p*.091+flow*TIME*.016).ba-.5;
-	vec2 b=texture(climate,p*.14+flow*TIME*.029).yz-.5;
-	vec2 c=texture(climate,p*.331+flow*TIME*.067).rg-.5;
-	vec2 slope=a*.094+b*.07+c*.044;
-	slope+=.009*sin(vec2(p.y*28.+p.x*6.,p.x*38.-p.y*8.)+TIME*vec2(1.4,3.5)+a*7.);
+	vec4 current=texture(flow_map,vec2(p.x/64.+.5,1.+p.y/16.));
+	vec2 flow=current.rg*2.-1.;
+	float speed=min(1.,length(flow));
+	float chop=current.b;
+	vec2 a=carried(p*.091,flow*.132,TIME*.31).ba-.5;
+	vec2 b=carried(p*.173,flow*.156,TIME*.57+.19).yz-.5;
+	vec4 crest=carried(p*.368,flow*.221,TIME*.83+.38);
+	vec2 c=crest.rg-.5;
+	vec2 slope=(a*.105+b*.071+c*.064)*(.74+.51*speed+.72*chop);
+	slope+=(.004+.009*chop)*sin(vec2(p.y*32.+p.x*7.,p.x*47.-p.y*8.)+TIME*vec2(1.4,3.5)+a*7.);
 	vec3 n=normalize(vec3(slope.x,1.,slope.y));
 	NORMAL=normalize(mat3(VIEW_MATRIX)*n);
 	float z=texture(water_depth,SCREEN_UV).r;
 	vec4 cell=INV_PROJECTION_MATRIX*vec4(SCREEN_UV*2.-1.,z,1.);
 	float depth=clamp(VERTEX.z-cell.z/cell.w,.0,2.25);
 	float facing=1.-clamp(dot(VIEW,NORMAL),0.,1.);
-	vec2 warped=SCREEN_UV+slope*.215*clamp(depth*1.66,0.,1.);
+	vec2 warped=SCREEN_UV+slope*.148*clamp(depth*1.66,0.,1.);
 	vec3 under=texture(behind,textureLod(water_depth,warped,0.).r>FRAGCOORD.z ? SCREEN_UV : warped).rgb;
 	vec3 reflection=reflect(-VIEW,NORMAL);
 	vec3 world_reflected=mat3(INV_VIEW_MATRIX)*reflection;
-	vec3 fallback=mix(vec3(.052,.068,.056),vec3(.33,.46,.57),smoothstep(.0,.89,world_reflected.y));
+	float sky=sky_visibility(world_reflected,p.x);
+	vec3 canopy=mix(vec3(.047,.059,.041),vec3(.115,.154,.091),max(0.,world_reflected.y));
+	vec3 fallback=mix(canopy,vec3(.56,.72,.87),sky);
 	vec4 banks=bank_reflection(VERTEX,reflection,PROJECTION_MATRIX);
-	vec3 reflected=mix(fallback,banks.rgb,banks.w*.98);
-	float fresnel=.068+.92*pow(facing,3.46);
-	vec3 filter_color=exp(-depth*vec3(1.99,1.53,1.85));
-	vec3 bed=under*filter_color*1.18+vec3(.024,.052,.047)*(1.-filter_color);
-	EMISSION=mix(bed,reflected,fresnel);
-	ALBEDO=vec3(0.);
-	ROUGHNESS=.139;
+	vec3 reflected=mix(fallback,banks.rgb,banks.w*.94);
+	float fresnel=.037+.95*pow(facing,4.32);
+	vec3 filter_color=exp(-depth*vec3(1.84,1.16,1.62));
+	vec3 bed=under*filter_color*1.21+vec3(.021,.048,.036)*(1.-filter_color);
+	float foam=smoothstep(.53,.81,crest.a+.34*(crest.b-.5))*smoothstep(.25,.84,chop);
+	foam*=smoothstep(.02,.106,depth);
+	EMISSION=mix(bed,reflected,fresnel)*(1.-.35*foam);
+	ALBEDO=vec3(.30,.34,.32)*foam;
+	ROUGHNESS=.103+.069*chop;
 	SPECULAR=.44;
 	RADIANCE=vec4(0.,0.,0.,1.);
 	ALPHA=smoothstep(0.,.037,depth);

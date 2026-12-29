@@ -70,6 +70,21 @@ HALF=32.
 AXIS=np.arange(-HALF,HALF+STEP/2,STEP)
 XX,ZZ=np.meshgrid(AXIS,AXIS)
 HEIGHT=shape(XX,ZZ).astype('f')
+
+def ground_at(x,z):
+    """Height on the rendered triangle, including the diagonal of each cell.
+
+    Bilinear interpolation differs by millimetres on rough ground. That is
+    enough to raise an entire fallen leaf off the trail.
+    """
+    s=np.clip((np.asarray(x,dtype=float)+HALF)/STEP,0,len(AXIS)-1)
+    t=np.clip((np.asarray(z,dtype=float)+HALF)/STEP,0,len(AXIS)-1)
+    i=np.minimum(s.astype(int),len(AXIS)-2)
+    j=np.minimum(t.astype(int),len(AXIS)-2)
+    u,v=s-i,t-j
+    a,b,c,d=HEIGHT[j,i],HEIGHT[j,i+1],HEIGHT[j+1,i],HEIGHT[j+1,i+1]
+    return np.where(u+v<=1,a+(b-a)*u+(c-a)*v,d+(b-d)*(1-v)+(c-d)*(1-u))
+
 class Height:
     def __init__(self):
         self.data=HEIGHT

@@ -21,12 +21,14 @@ $Executable = (Resolve-Path -LiteralPath $Executable).Path
 if (-not $Results) {
     $Results = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Brackenwood Benchmarks'
 }
-$stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss')
+$stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff')
 $folder = Join-Path $Results $stamp
 $null = New-Item -ItemType Directory -Path $folder -Force
 $folder = (Resolve-Path -LiteralPath $folder).Path
 $presets = @($Quality)
 if ($Quality -eq 'All') { $presets = @('Low','Medium','High','Epic') }
+$digest = (Get-FileHash -LiteralPath $Executable -Algorithm SHA256).Hash.ToLowerInvariant()
+$summary = @()
 
 function Get-BrackenwoodEngineSample {
     param([int]$GameId)
@@ -43,6 +45,7 @@ function Get-BrackenwoodEngineSample {
         Process3DPercent = [Math]::Round(($threeD | Measure-Object -Property CookedValue -Maximum).Maximum, 3)
         DedicatedMiB = $null
         SharedMiB = $null
+        WorkingSetMiB = [Math]::Round((Get-Process -Id $GameId).WorkingSet64 / 1MB, 2)
     }
     if ($dedicated.Count -gt 0) {
         $record.DedicatedMiB = [Math]::Round(($dedicated | Measure-Object -Property CookedValue -Sum).Sum / 1MB, 2)
@@ -73,8 +76,13 @@ foreach ($name in $presets) {
         Start-Sleep -Milliseconds 100
     }
     if (Test-Path -LiteralPath $flag) {
-        $gameId = [int](Get-Content -LiteralPath $flag -First 1)
+        # timing.txt appears when the application enters its timed section.
+        # Use the launched PID rather than racing a file write on startup.
+        $gameId = $game.Id
         while ((Test-Path -LiteralPath $flag) -and (-not $game.HasExited)) {
+            if (([DateTime]::UtcNow - $started).TotalSeconds -gt $Seconds + 180) {
+                throw "Timed section did not finish. Inspect $resultPath."
+            }
             try {
                 $next = Get-BrackenwoodEngineSample -GameId $gameId
                 if (Test-Path -LiteralPath $flag) { $data += $next }
@@ -95,9 +103,36 @@ foreach ($name in $presets) {
         $data | Export-Csv -Path (Join-Path $resultPath 'windows-gpu.csv') -NoTypeInformation -Encoding UTF8
     }
     $report = Get-Content -LiteralPath $stats -Raw -Encoding UTF8 | ConvertFrom-Json
-    if ($report.resolution[0] -ne 1920 -or $report.resolution[1] -ne 1080 -or $report.preset -ne $name) {
-        throw 'Output resolution or graphics preset differed from the request.'
+    if ($report.resolution[0] -ne 1920 -or $report.resolution[1] -ne 1080 -or $report.preset -ne $name -or
+        $report.overall.duration_s -lt $Seconds -or $report.fixed_view -ne -1 -or $report.excluded -or
+        $report.vsync -ne 0 -or -not $report.packaged -or $report.debug_build) {
+        throw 'Unexpected preset, size, duration, route or executable type. Check benchmark.json.'
     }
+    $mean3D = $null
+    if ($data.Count) {
+        $mean3D = [math]::Round(($data | Measure-Object -Property Process3DPercent -Average).Average, 2)
+    }
+    $summary += [pscustomobject][ordered]@{
+        Preset = $report.preset
+        Device = $report.device
+        Output = $report.resolution -join 'x'
+        Scale = [math]::Round($report.scale, 4)
+        Frames = $report.overall.frames
+        Seconds = [math]::Round($report.overall.duration_s, 4)
+        MeanFPS = [math]::Round($report.overall.fps, 2)
+        Slowest1PercentFPS = [math]::Round($report.overall.slowest_1pct_fps, 2)
+        MedianMs = $report.overall.median_ms
+        P95Ms = $report.overall.p95_ms
+        P99Ms = $report.overall.p99_ms
+        Over60HzBudget = $report.overall.over_60hz_budget
+        ProcessSamples = $data.Count
+        Mean3DPercent = $mean3D
+        PeakDedicatedMiB = ($data | Measure-Object DedicatedMiB -Maximum).Maximum
+        PeakSharedMiB = ($data | Measure-Object SharedMiB -Maximum).Maximum
+        PeakWorkingSetMiB = ($data | Measure-Object WorkingSetMiB -Maximum).Maximum
+        ExecutableSHA256 = $digest
+    }
+    $summary | Export-Csv -LiteralPath (Join-Path $folder 'summary.csv') -NoTypeInformation -Encoding UTF8
     Write-Host ('{0} on {1} averaged {2:N2} FPS with {3} Windows counter samples.' -f $name, $report.device, $report.overall.fps, $data.Count)
 }
 Write-Host "Reports are in $folder"

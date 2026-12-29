@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled, diffuse_lambert_wrap, specular_schlick_ggx;
+render_mode world_vertex_coords, cull_disabled, diffuse_lambert_wrap, specular_schlick_ggx;
 #include "res://shaders/woodland.gdshaderinc"
 uniform sampler2D base_c : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D base_n : filter_linear_mipmap, repeat_disable;
@@ -7,12 +7,12 @@ uniform int style=0;
 varying vec3 leaf_normal;
 
 void vertex() {
-	wpos=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
+	wpos=VERTEX;
 	float wave=breeze(wpos,TIME);
 	float phase=dot(wpos,vec3(.81,.42,.32))+INSTANCE_CUSTOM.y*6.;
 	float fine=sin(TIME*3.08+phase)*.33+sin(phase*3.4+TIME*1.84)*.3;
 	tint=INSTANCE_CUSTOM;
-	altitude=VERTEX.y;
+	altitude=wpos.y-MODEL_MATRIX[3].y;
 	float amount=COLOR.r;
 	if(style==1 || style==2){
 		amount*=style==1?.215:.125;
@@ -20,13 +20,12 @@ void vertex() {
 		amount=0.;
 	} else {
 		amount*=style==5?.075:.038;
+		amount*=smoothstep(.015,.21,altitude);
 	}
 	vec3 offset=vec3(.83,-.12,.41)*(wave+.18*fine)*amount;
 	offset.y+=.27*fine*amount;
-	vec3 wp=wpos+offset;
-	POSITION=PROJECTION_MATRIX*VIEW_MATRIX*vec4(wp,1.);
-	VERTEX+=transpose(mat3(MODEL_MATRIX))*offset;
-	vec3 wn=normalize(MODEL_NORMAL_MATRIX*NORMAL);
+	VERTEX+=offset;
+	vec3 wn=normalize(NORMAL);
 	if(style==1 || style==2) {
 		wn=normalize(wn*vec3(.94,.66,.94)+vec3(0.,.33,0.));
 	} else {

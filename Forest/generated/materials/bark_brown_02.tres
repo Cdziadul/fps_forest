@@ -19,4 +19,5 @@ shader_parameter/base_c = ExtResource("2_6vi2f")
 shader_parameter/base_n = ExtResource("3_uf20k")
 shader_parameter/moss_c = ExtResource("6_yglug")
 shader_parameter/moss_n = ExtResource("7_thida")
+shader_parameter/grain_n = ExtResource("3_uf20k")
 shader_parameter/kind = 1

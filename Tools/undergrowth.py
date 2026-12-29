@@ -93,6 +93,12 @@ class Carpet:
         custom=(u(.16,.86),u(.01,.99),u(.15,.87),u(.05,.97)) if hue is None else hue
         if k in ('blade','litter'):
             key=k+str(n)
+            if k=='litter':
+                # Settle the lowest curl on the local terrain triangle. Keep
+                # the tip and raised margins above the surface on uneven tread.
+                p=transform(self.sc.species[key][0].v,xf)
+                clearance=p[:,1]-ground_at(p[:,0],p[:,2])
+                xf[1,3]-=float(clearance.min())+.0007
             self.sc.instance(key,xf,sec,7,end,cast,custom)
         else:
             self.sc.draw_scan(k,n,distant,xf,sec,9 if end<26 else 12,end,cast,custom)
@@ -156,14 +162,16 @@ class Carpet:
         for x,z,pg,gap,v in self.candidates(4180,28.5,.42,100,2,-.07,.048):
             if v<.35:continue
             for k in range(self.rd.randint(2,8)):
-                self.plant(x+u(-.23,.23),z+u(-.23,.23),u(1.24,3.13),'shrub_sorrel_01',self.rd.choice([1,5]),'Sorrel',12.5,False,False,-.006,.83)
+                # Specimen 1 is a detached sprig. These two scans have a
+                # stem that reaches the origin and can be planted directly.
+                self.plant(x+u(-.23,.23),z+u(-.23,.23),u(1.24,3.13),'shrub_sorrel_01',self.rd.choice([2,5]),'Sorrel',12.5,False,False,-.006,.83)
     def details(self):
         u=self.rd.uniform
         self.sc.add_mesh('litter0',leaflet(0))
         for x,z,pg,gap,v in self.candidates(16100,28.,0,100,4,-.1,.038):
             if pg<.31 and u(0,1)>.34:continue
             hue=(u(.21,.91),u(.1,.87),u(.02,.94),u(.04,.95))
-            self.plant(x,z,u(.052,.147),'litter',0,'LeafFall',13,False,False,.011,.98,hue)
+            self.plant(x,z,u(.052,.147),'litter',0,'LeafFall',13,False,False,0.,.98,hue)
         for x,z,pg,gap,v in self.candidates(1490,29.,.32,100,4,.03,-.18):
             n=self.rd.choice((0,1))
             self.plant(x,z,u(.09,.39),'dry_branches_medium_01',n,'Twig',12,False,True,.003,.99)
@@ -173,9 +181,31 @@ class Carpet:
             x=u(-29.,29.)
             z=creek(x)+u(-1.,1.)*(creek_width(x)+.45)
             self.plant(x,z,u(.064,.263),'rock_moss_set_02',self.rd.choice([0,1,2]),'Riverbed',17,False,True,-.016,1.)
+    def margins(self):
+        # Uneven islands of low shrubs continue across the outer slopes.
+        # They read as a second tier below the distant unshadowed trunks.
+        # Use an independent seed so the playable plants never move.
+        rd=random.Random(64024)
+        u=rd.uniform
+        for _ in range(810):
+            x,z=u(-55,55),u(-55,55)
+            r=max(abs(x),abs(z))
+            if r<29.5 or r>52 or bank(x,z)<.7:continue
+            thicket=.50+.26*sin(x*.59+z*.15)+.21*cos(z*.53-x*.16)
+            if rd.random()>thicket+.21:continue
+            for j in range(rd.randint(2,5)):
+                a,b=x+u(-1.85,1.85),z+u(-1.85,1.85)
+                if bank(a,b)<.36:continue
+                s=u(1.21,2.48)*(.74+.46*thicket)
+                h=float(shape(a,b))-.145*s
+                xf=affine([a,h,b],yaw(u(0.,TAU))@roll(u(-.21,.21))*vec(s,s*u(.69,1.),s))
+                self.sc.draw_scan('shrub_02',rd.choice([0,1,2]),True,xf,'Margins',15,74,False,
+                                  (u(.12,.8),u(.02,.98),u(.16,.73),u(.1,.9)))
+                self.report['Margins']+=1
     def finish(self):
         self.add_ferns()
         self.add_shrubs()
         self.add_carpet()
         self.details()
+        self.margins()
         print('Ground layer',dict(self.report),flush=True)

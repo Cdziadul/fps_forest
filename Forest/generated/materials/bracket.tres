@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/bracket.gdshader" id="1_0w5bv"]
+[ext_resource type="Texture2D" path="res://assets/surfaces/microclimate.png" id="2_7nmdi"]
+[ext_resource type="Texture2D" path="res://assets/field/irradiance.png" id="3_iiy32"]
+
+[resource]
+resource_name = "bracket"
+render_priority = 0
+shader = ExtResource("1_0w5bv")
+shader_parameter/climate = ExtResource("2_7nmdi")
+shader_parameter/light_field = ExtResource("3_iiy32")
+shader_parameter/has_field = true

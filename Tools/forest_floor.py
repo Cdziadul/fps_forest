@@ -22,7 +22,9 @@ def trail_roots(sc):
     for i,(x,z,a,s) in enumerate(runs):
         plant=scan("pine_roots",i%2).moved(affine([x,0.,z],yaw(a+(i%3==0)*pi)*[s,s*.81,s]))
         v=plant.v
-        v[:,1] += footprint(v[:,0],v[:,2])-.021*s
+        # The thicker cut end needs a deeper seat than the branching tips.
+        # Let it emerge gradually through the litter, without a dark end cap.
+        v[:,1] += ground_at(v[:,0],v[:,2])-(.035 if i%2==0 else .024)*s
         grouped[i%2, int(z//8)].append(plant)
     for n,parts in enumerate(grouped.values()):
         name=f'TrailRoot_{n}'

@@ -51,8 +51,10 @@ func _stats(rows: Array) -> Dictionary:
 	var draws := 0.
 	var primitives := 0.
 	var shadow := 0.
+	var over_budget := 0
 	for r in rows:
 		times.append(r[1])
+		if r[1]>1000./60.: over_budget+=1
 		total+=r[1]
 		if r[2]>0.: gpu.append(r[2])
 		if r[3]>0.: cpu.append(r[3])
@@ -68,6 +70,7 @@ func _stats(rows: Array) -> Dictionary:
 	return {"frames":times.size(),"duration_s":total*.001,"fps":times.size()*1000./total,
 		"slowest_1pct_fps":1000.*slow_count/slow,
 		"median_ms":_pct(times,.5),"p95_ms":_pct(times,.95),"p99_ms":_pct(times,.99),
+		"max_ms":times[-1],"over_60hz_budget":over_budget,
 		"gpu_median_ms":_pct(gpu,.5) if gpu.size() else null,
 		"cpu_render_median_ms":_pct(cpu,.5) if cpu.size() else null,
 		"mean_draws":roundi(draws/times.size()),"mean_primitives":roundi(primitives/times.size()),
@@ -78,6 +81,11 @@ func _save() -> bool:
 	if stats.is_empty(): return false
 	var report: Dictionary={"project":"Brackenwood","os":OS.get_name(),"os_version":OS.get_version(),
 		"engine":Engine.get_version_info().string,"packaged":OS.has_feature("template"),
+		"debug_build":OS.is_debug_build(),"cpu":OS.get_processor_name(),"audio":AudioServer.get_driver_name(),
+		"renderer":RenderingServer.get_current_rendering_method(),"driver":RenderingServer.get_current_rendering_driver_name(),
+		"vsync":DisplayServer.window_get_vsync_mode(),"shadow_atlas":world.quality.atlas_size,
+		"shadow_distance_m":world.sun.directional_shadow_max_distance,
+		"ssao":world.env.ssao_enabled,"ssil":world.env.ssil_enabled,"glow":world.env.glow_enabled,
 		"device":RenderingServer.get_video_adapter_name(),"api":RenderingServer.get_video_adapter_api_version(),
 		"resolution":[roundi(viewport.get_visible_rect().size.x),roundi(viewport.get_visible_rect().size.y)],
 		"scale":viewport.scaling_3d_scale,"upscaler":viewport.scaling_3d_mode,"taa":viewport.use_taa,
@@ -108,6 +116,7 @@ func _diagnose() -> void:
 		if section=="shadows": world.sun.shadow_enabled=false
 		elif section=="fog": world.env.volumetric_fog_enabled=false
 		elif section=="ssao": world.env.ssao_enabled=false
+		elif section=="ssil": world.env.ssil_enabled=false
 		elif section=="upscale": viewport.scaling_3d_mode=Viewport.SCALING_3D_MODE_BILINEAR
 		elif section=="glow": world.env.glow_enabled=false
 		elif world.woodland.has_node(section): world.woodland.get_node(section).hide()

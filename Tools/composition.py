@@ -1,6 +1,6 @@
 """Sightlines, silhouettes, and large objects. Coordinates are kept here to art-direct the walk."""
 from land import *
-from trees import register_trees
+from trees import register_trees, STEMS
 import random
 from scipy.spatial import cKDTree
 from scipy.ndimage import gaussian_filter
@@ -99,20 +99,32 @@ class Grove:
             crown_key=key+'_crown'
             if crown_key not in sc.species:
                 sc.add_mesh(crown_key,sc.species[key][1])
+                if len(sc.species[key])==3:
+                    sc.add_mesh(key+'_sprays',sc.species[key][2])
                 sc.species[key]=[sc.species[key][0]]
         if key+'_crown' in sc.species:
             crossing=abs(x*(-SUN[2])+(z-7.)*SUN[0])
             selfshade=(kind=='alder' or size<.5 or (crossing>8.6 and tint[0]<.41))
             sc.instance(key+'_crown',t,'Canopy',17,0,cast and selfshade,tint)
+            if key+'_sprays' in sc.species:
+                sc.instance(key+'_sprays',t,'SunSprays',17,0,cast,tint)
         sc.instance(key,t,'OldGrowth' if lod<2 else 'Silhouette',15 if lod<2 else 34,0 if lod<2 else 127,cast,tint)
         self.trees.append((x,z,radius,kind,size,lod))
         if max(abs(x),abs(z))<37.:
             self.spaces.append((x,z,radius*.99))
         if max(abs(x),abs(z))<27:
-            # Shape at eye level. Roots taller than the step threshold are caught
-            # separately by the flared foot and rock colliders.
-            sc.collision([x,y+1.69,z],'cylinder',[radius*1.045,4.5],ground='wood')
-            if radius>.27:sc.collision([x,y+.07,z],'cylinder',[radius*1.37,.77],ground='wood')
+            # Short overlapping collars follow the stem at ankle, torso and
+            # eye height. A straight vertical pole missed leaning alders.
+            stem=STEMS[kind,var,lod]
+            levels=[-.72,.39,.96,1.67,2.4,3.22,4.26]
+            for bottom,top in zip(levels,levels[1:]):
+                h=max(.22,(bottom+top)*.5)
+                if bottom>stem[-1,0]*size:break
+                dx,dz,r0=[np.interp(h/size,stem[:,0],stem[:,i]) for i in (1,3,4)]
+                offset=t[:,:3]@vec(dx,0.,dz)
+                r0*=width*(1.03 if bottom<0 else 1.04)
+                sc.collision([x+offset[0],y+(top+bottom)*.5,z+offset[2]],'cylinder',
+                             [r0,top-bottom+.015],ground='wood')
     def grow(self):
         for kind,x,z,width,size,angle in LANDMARKS:self.tree(kind,x,z,width,size,angle,0)
         # A Poisson-like distribution with deliberate openings along the trail and sun vector.

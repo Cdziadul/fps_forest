@@ -3,17 +3,18 @@ extends RefCounted
 ## and coverage, even after a sequence of upgrades and downgrades.
 const NAMES := ["low","medium","high","epic"]
 const DEFAULT := 2
-const SCALE := [.57,.667,.80,1.]
+const SCALE := [.625,.8,1.,1.]
 const ATLAS := [2048,2048,4096,4096]
-const SHADOW_EXTENT := [36.,43.,51.,61.]
-const FOG_SIZE := [72,96,128,160]
-const FOG_LAYERS := [48,60,80,96]
+const SHADOW_EXTENT := [36.,43.,54.,63.]
+const FOG_SIZE := [72,104,144,176]
+const FOG_LAYERS := [48,64,88,104]
 const PLANTS := ["Sedges","Sorrel","Tufts","Herbs","LeafFall","Shingle","Riverbed","Twig","Bryophytes"]
 const SHRUBS := ["Fronds","Thicket","Buttress","Pebbles"]
 const CONFIG := "user://display.cfg"
 var world
 var cells: Array = []
 var level := -1
+var atlas_size := 0
 
 func configure(grove) -> void:
 	world=grove
@@ -40,31 +41,39 @@ func apply(index: int, persist:=false) -> void:
 	var view: Viewport = world.get_viewport()
 	var light: DirectionalLight3D = world.sun
 	var scene: Environment = world.env
-	view.use_taa = index!=3
-	view.scaling_3d_mode = [Viewport.SCALING_3D_MODE_BILINEAR, Viewport.SCALING_3D_MODE_FSR, Viewport.SCALING_3D_MODE_FSR, Viewport.SCALING_3D_MODE_FSR2][index]
+	# Native temporal resolve retains the small leaf edges on High and Epic.
+	# On lower presets use the less costly spatial pass after TAA.
+	view.use_taa = false
+	view.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2 if index>=2 else Viewport.SCALING_3D_MODE_FSR
+	view.use_taa = index<2
 	view.scaling_3d_scale = SCALE[index]
-	view.fsr_sharpness = .21 if index==3 else .13
+	view.fsr_sharpness = .25 if index>=2 else .13
 	if world.test_mode and world.options.has("scaler"):
 		var scaler := str(world.options["scaler"])
 		view.scaling_3d_mode=Viewport.SCALING_3D_MODE_FSR if scaler=="fsr1" else Viewport.SCALING_3D_MODE_BILINEAR
 		view.use_taa=scaler!="raw"
 		view.scaling_3d_scale=clampf(float(world.options.get("scale",SCALE[index])),.5,1.)
-	view.mesh_lod_threshold = [5.,3.5,2.3,1.35][index]
+	view.mesh_lod_threshold = [5.,3.5,1.95,1.1][index]
 	view.use_debanding = index>0
-	RenderingServer.directional_shadow_atlas_set_size(ATLAS[index],true)
+	atlas_size=ATLAS[index]
+	if world.test_mode and int(world.options.get("atlas",0)) in [2048,4096,8192]:
+		atlas_size=int(world.options["atlas"])
+	RenderingServer.directional_shadow_atlas_set_size(atlas_size,true)
 	var filtering := [RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW,RenderingServer.SHADOW_QUALITY_SOFT_LOW,RenderingServer.SHADOW_QUALITY_SOFT_LOW,RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM]
 	RenderingServer.directional_soft_shadow_filter_set_quality(filtering[index])
 	light.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if index==3 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-	light.directional_shadow_split_1 = [.24,.24,.212,.096][index]
+	light.directional_shadow_split_1 = [.24,.24,.217,.105][index]
 	light.directional_shadow_max_distance=SHADOW_EXTENT[index]
 	light.directional_shadow_blend_splits = index>=1
 	light.shadow_normal_bias=[1.08,.92,.8,.78][index]
-	light.shadow_blur=[1.08,1.16,1.24,1.31][index]
+	light.shadow_blur=[1.08,1.16,1.38,1.72][index]
 	RenderingServer.environment_set_volumetric_fog_volume_size(FOG_SIZE[index],FOG_LAYERS[index])
-	scene.volumetric_fog_length=[36.,43.,51.,58.][index]
-	scene.glow_enabled=index>=2
-	scene.ssao_enabled=index>=2
-	var ao: Array=[RenderingServer.ENV_SSAO_QUALITY_LOW,RenderingServer.ENV_SSAO_QUALITY_LOW,RenderingServer.ENV_SSAO_QUALITY_LOW,RenderingServer.ENV_SSAO_QUALITY_HIGH]
+	scene.volumetric_fog_length=[36.,43.,54.,60.][index]
+	scene.glow_enabled=index>=1
+	scene.ssao_enabled=index>=1
+	scene.ssil_enabled=index>=2
+	RenderingServer.environment_set_ssil_quality(RenderingServer.ENV_SSIL_QUALITY_MEDIUM if index==3 else RenderingServer.ENV_SSIL_QUALITY_LOW,true,.5,2,15.,29.)
+	var ao: Array=[RenderingServer.ENV_SSAO_QUALITY_LOW,RenderingServer.ENV_SSAO_QUALITY_LOW,RenderingServer.ENV_SSAO_QUALITY_MEDIUM,RenderingServer.ENV_SSAO_QUALITY_HIGH]
 	RenderingServer.environment_set_ssao_quality(ao[index],true,.5,1 if index<3 else 2,19.,34.)
 	if world.pollen:
 		world.pollen.multimesh.visible_instance_count=[630,920,1330,-1][index]
@@ -79,7 +88,7 @@ func apply(index: int, persist:=false) -> void:
 		var count:=item.multimesh.instance_count
 		var coverage: float=[.52,.76,.94,1.][index] if fine else 1.
 		item.multimesh.visible_instance_count=ceili(count*coverage) if coverage<1. else -1
-	print("QUALITY | ",NAMES[level]," | scale ",view.scaling_3d_scale," | shadow atlas ",ATLAS[index])
+	print("QUALITY | ",NAMES[level]," | scale ",view.scaling_3d_scale," | shadow atlas ",atlas_size)
 	if persist:
 		var config:=ConfigFile.new()
 		config.set_value("display","quality",index)
