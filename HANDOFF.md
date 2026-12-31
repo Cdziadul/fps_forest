@@ -1,40 +1,41 @@
 # Brackenwood handoff
 
-## Phase 2.02 complete - stop here
+## Phase 2.07 complete - stop here
 
-Build a photorealistic middle-aged lumberjack in jeans, work boots and rolled-sleeve flannel. Deliver a reusable A-pose rig, natural walk, matched camera and movement speed and a V toggle with first person as default. See GOALS.md for acceptance. FPS work is deferred.
+Objective and acceptance remain in GOALS.md and PLAN.md. Add one realistic lumberjack with rolled flannel, denim and boots, reusable A-pose, natural walk and matched camera speed. Preserve the default unobstructed first person view and add V for third person.
 
 ### Verified state
 
-Phase 1, 2.01 and 2.02 passed. Master at 8e331fc has uncommitted planning and 2.01 work in AGENTS.md, GOALS.md, HANDOFF.md, PLAN.md, PROGRESS.md, Docs/Character.md, Tools/character_probe.py and Tools/character_measure.gd. This phase updated the tracking files except AGENTS.md, Docs/Character.md, Docs/Credits.md, Docs/Source-files.csv and Tools/asset_manifest.py. Added ArtSource/Character/Lumberjack.blend, Tools/character_body.py and Tools/character_review.py. Forest and Distribution are unchanged.
+Phase 1 and 2.01 through 2.07 complete. Master d1616af includes 2.02. Uncommitted 2.03 through 2.07 changes in ArtSource/Character/Lumberjack.blend, Docs/Character.md, Docs/Credits.md, Docs/Source-files.csv, PLAN.md, PROGRESS.md, HANDOFF.md, Tools/asset_manifest.py and Tools/character_review.py. Untracked Tools/character_detail.py, detail_review.py, character_workwear.py, workwear_review.py, character_flannel.py, flannel_review.py, character_preview.py, character_preview.gd, character_surfaces.py, character_occlusion.py, character_rig.py and rig_review.py. No commit. Forest and Distribution unchanged.
 
-Use the original mirrored cage for editable symmetry and continuous joint loops. The source reopened cleanly. Both surfaces passed after correcting underarm intersections. Reviewed the front and profile. Crown 1.77084 m, eye guide 1.64 m, bare feet 0.030 m above ground. Source index passed for 168 files. See PROGRESS.md and Docs/Character.md for commands and evidence. No open blocker. No facial detail, separate fingers, rig or deformation test yet.
+Use the promoted ArtSource file. Earlier generators rebuild from earlier states. Do not bind preview GLBs. The 2.06 static reference uses Grain UVs with 72 mm repeat and local triplanar detail that needs deforming UVs for runtime. See Docs/Character.md. The 2.07 source has a 52-bone direct FK rig, mirrored skin and footwear, seam meshes, unlinked curve backups and four bone-parented contact markers. Use Root for travel, Pelvis for body weight. Positive X is .R. Keep marker empties out of runtime skeleton. Shared shoulder falloff fixed underarm collisions. Corrected a digit indexing error and capped influences at four. No blocker.
 
-### Next session only - 2.03
+Evidence in .build/review/character/2.07. combined.log and verified.log passed. Reviewed front, back, side and hand frames 1-5. Zero exterior skin contacts. Internal plantar contact at welt top was checked separately. Cleared action and reopened with 163 meshes, 389040 weighted vertices and original A-pose. Index passed for 168 originals. These are Blender construction checks. No grounded motion or runtime skinning verified.
 
-Read instructions and tracking files, then run these baseline commands. Inspect the two PNGs and open the saved source. Preserve the 2.02 scratch copy. The body generator only builds the original cage. Record the next authoring command before lengthy work. Refine face, eyes, hairline, skin, forearms and hands against the 2.03 checks in PLAN.md. Save evidence under .build/review/character/2.03/. Index any new inputs, regenerate and check the manifest after saving. Stop after 2.03. Phases 2.04 through 2.14 remain in plan order.
+### Next session only - 2.08
 
-```powershell
+Read tracking files and inspect disk. Confirm the matching hashes and PASS logs below. Record long operations first. Create a relaxed Idle and traveling Walk in a scratch copy. Review multiple loops front, side and rear for planted boots, weight and seam continuity. Record D, T, contacts and D/T. Bake an in-place copy and verify reconstructed travel. Keep both versions, update index and handoff and stop after 2.08. Then 2.09 through 2.14 remain in order.
+
+~~~powershell
 Set-Location 'C:\Users\craig\projects\fps_forest'
 $py = '.\.build\py\Scripts\python.exe'
-$godot = '.\.build\engine\Godot_v4.8-stable_win64_console.exe'
-$blender = 'C:\Program Files\Blender Foundation\Blender 5.1\blender.exe'
+$g = '.\.build\engine\Godot_v4.8-stable_win64_console.exe'
+$b = 'C:\Program Files\Blender Foundation\Blender 5.1\blender.exe'
+$d = '.build/review/character/2.07'
+$s = 'ArtSource/Character/Lumberjack.blend'
+
 git status --short --branch --untracked-files=all
 git log -1 --oneline
-& $godot --version
-& $blender --version
+& $g --version
+& $b --version
 & $py --version
-Get-ChildItem -LiteralPath ArtSource,Forest\scenes,Forest\scripts
-Get-Content -LiteralPath Forest\scenes\grove.tscn,Forest\scripts\walker.gd,Tools\asset_manifest.py
-Select-String -Path '.build\Isolated Release\Evidence\*.log' -Pattern 'WALK \||VERIFY \|'
-Get-Content Docs\Character.md
-$d = '.build\review\character\2.02'
-Get-Content "$d\verified.log","$d\index.log"
-Get-ChildItem "$d\*.png"
-Get-FileHash ArtSource\Character\Lumberjack.blend
-& $py Tools\asset_manifest.py --check
-& $blender ArtSource\Character\Lumberjack.blend
-```
+Get-Content Docs/Character.md
+Get-Content "$d/combined.log","$d/verified.log","$d/index.log"
+Get-FileHash $s,"$d/Lumberjack.blend" | Format-List
+& $py Tools/asset_manifest.py --check
+& $b $s
+~~~
+
 
 ### Integration notes
 

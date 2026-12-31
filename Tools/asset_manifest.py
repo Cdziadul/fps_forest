@@ -46,7 +46,7 @@ def manifest():
         add(ART / "Audio" / name, provider, url, usage)
     add(ART / "Audio/Boughs.wav","Brackenwood","", "Runtime derivative","Project audio")
     add(ART / "Character/Lumberjack.blend", "Brackenwood", "",
-        "Editable character source", "Original project geometry")
+        "Editable character source", "Original project geometry and textures")
 
     sources = {p for p in ART.rglob("*") if p.is_file() and
                p.name not in {"files.json","sources.json","Woodland Library.blend"} and

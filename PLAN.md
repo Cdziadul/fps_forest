@@ -21,21 +21,21 @@ Reusable prompt for a fresh session
 - [x] **2.02 — Shape the body in a reusable rest pose.** Create `ArtSource/Character/Lumberjack.blend`. Fit realistic adult proportions to the existing Walker, using its 1.77 m capsule and 1.64 m eye height as references. Use a standard A-pose by default, or retain a suitable T-pose. Set the origin between the soles and allow for boot thickness. Extend `Tools/asset_manifest.py` and source records as needed for character files.
   - **Pass when** the source reopens cleanly, front and side views show plausible proportions, shoulder, elbow, hip and knee topology supports bending, and scale and eye height are documented. Verify the updated source index with `Tools/asset_manifest.py --check`. Keep indexing new inputs in later phases.
 
-- [ ] **2.03 — Give the man a recognizable age and natural hands.** Refine the face, eyelids, eyes, hairline, skin, exposed forearms and hands. Use subtle age cues, varied skin roughness and believable knuckles, nails and finger lengths.
+- [x] **2.03 — Give the man a recognizable age and natural hands.** Refine the face, eyelids, eyes, hairline, skin, exposed forearms and hands. Use subtle age cues, varied skin roughness and believable knuckles, nails and finger lengths.
   - **Pass when** front, profile and three-quarter close-ups read as the same middle-aged man. Inspect both hands for fused fingers, unnatural thumbs and seams at the wrists and neck. Save the editable geometry and textures.
 
-- [ ] **2.04 — Fit jeans and work boots.** Model denim with seams, pockets, knee folds and cuffs. Give the boots shaped leather uppers, laces, soles, tread and wear. Mark heel and forefoot contact points for each boot.
+- [x] **2.04 — Fit jeans and work boots.** Model denim with seams, pockets, knee folds and cuffs. Give the boots shaped leather uppers, laces, soles, tread and wear. Mark heel and forefoot contact points for each boot.
   - **Pass when** both boots rest on the same ground plane, the fit looks plausible from front, side and rear, and the cuffs meet the uppers without exposed gaps. Record the final sole and eye heights.
 
-- [ ] **2.05 — Fit the rolled-sleeve flannel.** Shape the collar, placket, buttons, shoulder seams, waist folds and thick rolled cuffs. Map the plaid at a consistent fabric scale and show the exposed forearms.
+- [x] **2.05 — Fit the rolled-sleeve flannel.** Shape the collar, placket, buttons, shoulder seams, waist folds and thick rolled cuffs. Map the plaid at a consistent fabric scale and show the exposed forearms.
   - **Pass when** the rolls read from both sides, the checks follow panels without obvious stretching, and the shirt sits naturally over the waistband with no visible body intersections at rest.
 
-- [ ] **2.06 — Match the forest's realism.** Export the clothed character for a temporary Godot preview in the existing grove. Inspect the face, hair, hands, flannel, denim and leather under morning sun and in shade. Correct material scale, normals, roughness, color and contact shadows on the character. Preserve the forest lighting.
+- [x] **2.06 — Match the forest's realism.** Export the clothed character for a temporary Godot preview in the existing grove. Inspect the face, hair, hands, flannel, denim and leather under morning sun and in shade. Correct material scale, normals, roughness, color and contact shadows on the character. Preserve the forest lighting.
   - **Pass when** actual full-body front, back and side frames and close-ups show a consistent human scale, distinct materials and natural skin. Save matched views for later comparison and verify that normal game startup is unchanged.
 
 ### Rig and animate
 
-- [ ] **2.07 — Bind and test the reusable skeleton.** Create or adapt a humanoid armature. Weight the body, clothing and boots together. Keep authoring controls separate from exported deform bones. Document bone names, root, rest pose and how to add an action in `Docs/Character.md`.
+- [x] **2.07 — Bind and test the reusable skeleton.** Create or adapt a humanoid armature. Weight the body, clothing and boots together. Keep authoring controls separate from exported deform bones. Document bone names, root, rest pose and how to add an action in `Docs/Character.md`.
   - **Pass when** a disposable test action bends shoulders, elbows, hips, knees, ankles and fingers without collapsed joints, detached clothing or exposed skin through cloth. Clear it, reopen the file and verify the original A/T rest pose and weights survive.
 
 - [ ] **2.08 — Author the natural walk and measure it.** Save separate relaxed `Idle` and looping `Walk` actions. Work from one heel strike to the next strike of that same foot. Include weight transfer, heel roll, toe-off, knee flexion, pelvic rotation, opposing arm swing and relaxed fingers. Measure forward travel before baking an in-place runtime copy. Keep the editable traveling action.
