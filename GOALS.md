@@ -1,8 +1,24 @@
 # Brackenwood objectives
 
-The user wants an offline, explorable cinematic old-growth forest to evaluate the look and feel of a future first-person game. The original brief asked for Unreal Engine 5. The user explicitly changed the engine to **Godot with Blender as needed**. The other acceptance criteria remain in effect.
+Brackenwood is an offline, explorable cinematic old-growth forest built with **Godot 4.8 and Blender 5.1** for Windows 11. Phase 1 delivered the first-person forest. Phase 2 adds a human player character and a natural walk to that same world.
 
-## Acceptance criteria
+The [character workflow](Docs/Character.md) records the source decision, verified coordinate convention and measured A-pose body.
+
+## Phase 2 acceptance criteria
+
+1. **Character.** A photorealistic middle-aged male lumberjack looks at home in the forest at full-body and close viewing distances. His proportions, face, hair, hands, skin, lighting and shadows hold up in actual Godot frames.
+2. **Clothing.** His outfit includes weathered work boots, denim jeans and a flannel shirt with visibly rolled sleeves. Material, thickness, fit and folds remain convincing at rest and in motion.
+3. **Reusable model.** Deliver editable Blender source with a standard A-pose rest skeleton, skin weights and separate animation actions. A standard T-pose is also acceptable. It must be possible to author another action and return to the rest pose without rebuilding the rig.
+4. **Walking.** In the live forest he settles naturally at rest, starts, walks, turns and stops without a visible loop seam, stiff limbs, sliding planted boots or obvious clipping. Check both feet on the trail, uneven ground and the ford.
+5. **Matched pace.** Set normal player and camera travel speed from the measured distance and duration of a complete walk cycle. Both views follow the same physical player. Match the visible stride and surface footsteps to actual grounded movement, including slowing in water and stopping at obstacles.
+6. **Views.** Start with the current clear first-person view. Each press of **V** switches between it and a third-person view that shows the full character in open space. Retain position, heading, walk progress and controls across switches. Keep the camera out of the character, terrain and solid obstacles.
+7. **Proof.** Verify in Godot and a standalone offline Windows build. Inspect real close-ups and consecutive frames of the walk in the forest. Retain the editable assets, source and license records, control instructions and test results.
+
+**Performance is deferred.** Preserve the four presets and existing visual quality. Phase 2 has no FPS threshold, benchmarking requirement or optimization pass. The original measurements describe the forest-only release.
+
+## Phase 1 acceptance criteria and continuing constraints
+
+The original targets below describe the delivered forest. During Phase 2 the view and performance decisions above take precedence over the original body restriction, FPS target and profiling work.
 
 1. Ship a complete editable Godot project, source assets and an independently runnable Windows 11 x64 executable with every required runtime file. No account or network dependency for play.
 2. Compose a roughly 50 × 50 m walking area, framed by natural barriers and extended scenery. Include undulating ground, small clearings and several distinct views. Make the opening shot a strong first impression.

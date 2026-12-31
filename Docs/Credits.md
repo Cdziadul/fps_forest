@@ -6,6 +6,8 @@ Brackenwood embeds Godot Engine 4.8 under the MIT license. The accompanying noti
 
 ## Art
 
+- The [editable character body](Character.md) is original Brackenwood geometry. It is part of the Phase 2 source only. The forest-only release is unchanged.
+
 - Poly Haven supplied 28 CC0 1.0 source sets for bark, ground, vegetation, rocks and deadwood. The per-set download records in the editable project's `ArtSource/PolyHaven` directory and the source manifest identify the files and their origins. [Poly Haven license](https://polyhaven.com/license) · [Source manifest](Source-files.csv)
 - The moss material uses ambientCG Moss002 under CC0 1.0. [Moss002](https://ambientcg.com/a/Moss002) · [ambientCG license](https://docs.ambientcg.com/license/)
 - The Blender library, terrain, placement, shaders and lighting combine Brackenwood authoring with derivatives of those source assets.

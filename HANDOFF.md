@@ -1,6 +1,55 @@
 # Brackenwood handoff
 
-## Current checkpoint
+## Phase 2.02 complete - stop here
+
+Build a photorealistic middle-aged lumberjack in jeans, work boots and rolled-sleeve flannel. Deliver a reusable A-pose rig, natural walk, matched camera and movement speed and a V toggle with first person as default. See GOALS.md for acceptance. FPS work is deferred.
+
+### Verified state
+
+Phase 1, 2.01 and 2.02 passed. Master at 8e331fc has uncommitted planning and 2.01 work in AGENTS.md, GOALS.md, HANDOFF.md, PLAN.md, PROGRESS.md, Docs/Character.md, Tools/character_probe.py and Tools/character_measure.gd. This phase updated the tracking files except AGENTS.md, Docs/Character.md, Docs/Credits.md, Docs/Source-files.csv and Tools/asset_manifest.py. Added ArtSource/Character/Lumberjack.blend, Tools/character_body.py and Tools/character_review.py. Forest and Distribution are unchanged.
+
+Use the original mirrored cage for editable symmetry and continuous joint loops. The source reopened cleanly. Both surfaces passed after correcting underarm intersections. Reviewed the front and profile. Crown 1.77084 m, eye guide 1.64 m, bare feet 0.030 m above ground. Source index passed for 168 files. See PROGRESS.md and Docs/Character.md for commands and evidence. No open blocker. No facial detail, separate fingers, rig or deformation test yet.
+
+### Next session only - 2.03
+
+Read instructions and tracking files, then run these baseline commands. Inspect the two PNGs and open the saved source. Preserve the 2.02 scratch copy. The body generator only builds the original cage. Record the next authoring command before lengthy work. Refine face, eyes, hairline, skin, forearms and hands against the 2.03 checks in PLAN.md. Save evidence under .build/review/character/2.03/. Index any new inputs, regenerate and check the manifest after saving. Stop after 2.03. Phases 2.04 through 2.14 remain in plan order.
+
+```powershell
+Set-Location 'C:\Users\craig\projects\fps_forest'
+$py = '.\.build\py\Scripts\python.exe'
+$godot = '.\.build\engine\Godot_v4.8-stable_win64_console.exe'
+$blender = 'C:\Program Files\Blender Foundation\Blender 5.1\blender.exe'
+git status --short --branch --untracked-files=all
+git log -1 --oneline
+& $godot --version
+& $blender --version
+& $py --version
+Get-ChildItem -LiteralPath ArtSource,Forest\scenes,Forest\scripts
+Get-Content -LiteralPath Forest\scenes\grove.tscn,Forest\scripts\walker.gd,Tools\asset_manifest.py
+Select-String -Path '.build\Isolated Release\Evidence\*.log' -Pattern 'WALK \||VERIFY \|'
+Get-Content Docs\Character.md
+$d = '.build\review\character\2.02'
+Get-Content "$d\verified.log","$d\index.log"
+Get-ChildItem "$d\*.png"
+Get-FileHash ArtSource\Character\Lumberjack.blend
+& $py Tools\asset_manifest.py --check
+& $blender ArtSource\Character\Lumberjack.blend
+```
+
+### Integration notes
+
+- Use the existing `CharacterBody3D` named `Walker` in `Forest/scenes/grove.tscn`. Its origin is at the feet, +Y is up, -Z is forward, the capsule is 1.77 m tall and the smoothed eye is at 1.64 m. Keep one movement and collision controller so the camera and model stay together. Preserve a clean first-person start.
+- `walker.gd` currently sets 1.78 m/s and a 0.81 water speed multiplier. Measure the gait in 2.08 before changing speed or contact timing. `verification.gd` includes fixed distance, time and cadence assumptions. `grove.gd` uses `Walker/Eye` for exposure and view placement. `soundscape.gd` listens for `step_taken`.
+- `Tools/asset_manifest.py` rejects unindexed files in `ArtSource`. Keep trial files in scratch. Extend source coverage when adding more character inputs, including any third-party terms. Use the original A-pose workflow in Docs/Character.md.
+
+---
+
+<details>
+<summary>Phase 1 archive - historical handoffs, release commands and evidence</summary>
+
+The archived commands, branch references, performance targets and completion statements below apply only to Phase 1. Resume Phase 2 from the current checkpoint above.
+
+## Phase 1 closing checkpoint
 
 M1–M9 are complete. The original Windows release, eight packaged screenshots, credits, source manifest and performance report are in place. A cache-free Godot copy imported and exported successfully, and the re-export passed the headless suite. No milestone remains open. See the final delivery checkpoint below.
 
@@ -103,3 +152,5 @@ The fresh source check is under `.build/Source Delivery Check`. Import and expor
 The remaining caveats are documented in `Docs/Performance.md`, including the final packaged audio listening limitation and performance coverage limited to the measured laptop and route. `master` remains at `4e87e0d` with local changes to `HANDOFF.md`, `PLAN.md`, `PROGRESS.md`, `Tools/Benchmark.ps1`, and new README, Docs and Screenshots files. The finished package remains local and ignored under Distribution. No build or test process remains active.
 
 There are no pending actions for this milestone plan. To recheck delivery later, run `Get-FileHash -LiteralPath Distribution/Brackenwood/Brackenwood.exe`, `& ./.build/py/Scripts/python.exe Tools/asset_manifest.py --check` and `git status --short --branch --untracked-files=all`. For a new export, follow the repository README and rerun release tests before replacing benchmark evidence.
+
+</details>

@@ -45,6 +45,8 @@ def manifest():
         usage = "Runtime derivative" if name.startswith("step_") else "Runtime loop"
         add(ART / "Audio" / name, provider, url, usage)
     add(ART / "Audio/Boughs.wav","Brackenwood","", "Runtime derivative","Project audio")
+    add(ART / "Character/Lumberjack.blend", "Brackenwood", "",
+        "Editable character source", "Original project geometry")
 
     sources = {p for p in ART.rglob("*") if p.is_file() and
                p.name not in {"files.json","sources.json","Woodland Library.blend"} and

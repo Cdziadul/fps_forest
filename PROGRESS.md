@@ -76,3 +76,25 @@ Times use UTC. The initial M1–M7 work is now in Git at 2273229. Subsequent cha
 - M9 started. The saved manifest and its read-only check both verified 167 original files across all retained sources, including 28 Poly Haven sets.
 
 - M9 done. Cache-free Godot import and Windows x64 re-export completed in .build/Source Delivery Check. Source and re-export each passed 71/71 runtime checks. Blender opened the 77-object library and resolved all 61 external images. Verified source manifest, assembly, original build digest, eight 1080p screenshot copies, benchmark rows and local documentation links. Shipped the original benchmarked executable alongside the README, performance report, benchmark script, results CSV, credits, notices and source manifest in Distribution/Brackenwood. All nine milestones are complete.
+
+## 2026-12-31 - Phase 2 planning
+
+- Planned a photorealistic middle-aged player in work boots, jeans and rolled-sleeve flannel. Updated AGENTS.md, GOALS.md, PLAN.md and HANDOFF.md for 14 separately verifiable sessions at Medium reasoning. The first open item is 2.01. No implementation box is checked.
+- Reviewed the scene, movement, camera, sound, verification and source-index code. The plan keeps first person as the default, adds V for third person and uses distance per full walk cycle divided by cycle duration to set normal speed. Footstep events follow the same gait. Performance work is deferred.
+- Verified the starting branch was clean at `8e331fc`. Version commands returned Godot 4.8 stable, Blender 5.1.2 and Python 3.11.9. `Get-FileHash` matched the original executable to `.build/Isolated Release/Evidence/checks.json`. Reviewed the saved 71/71 headless and 92/92 graphical results and both 71/71 source delivery logs. These checks describe the existing forest release. No game code, assets or binaries changed.
+- Checked all 14 ordered, unchecked items for individual pass criteria. Verified local tracking links, the 2.01 handoff, the unchanged M1-M9 table and earlier log entries. The repository's `git diff --check` passed.
+
+## 2026-12-31 - 2.01 complete
+
+- Confirmed master at 8e331fc, the original executable SHA-256 and prior 71 headless / 92 graphical passes. No forest changes or release retest.
+- Selected original Blender quad modeling, fitted garment panels and original surface maps. [Character notes](Docs/Character.md) contain source terms, settings and full PowerShell commands.
+- Ran Blender with `--background --factory-startup --python-exit-code 1 --python Tools\character_probe.py`, then Godot with `--headless --path .build\review\character\2.01 --import` and the same headless path with `--log-file "$pwd\$d\verified.log" --script res://measure.gd` where $d is that scratch path. All exited 0.
+- Discarded the initial measurement due to premature global transform access. Deferred the check and guarded tree entry. Blender XYZ 0.60 x 0.80 x 1.77 m became Godot XYZ 0.60 x 1.77 x 0.80 m. Forward tip at -0.60 Z, rear at +0.20 Z, base Y = 0. Passed within 0.1 mm.
+- Evidence in `.build/review/character/2.01/` includes export.log, import.log, measure.log and verified.log. Restricted shell reported certificate store, user directory, default log and editor RichTextLabel image errors. Explicit scratch logging left only the certificate diagnostic during final measurement. No external resources were needed. Static test only.
+
+## 2026-12-31 - 2.02 complete
+
+- Confirmed 2.01 verified.log, Walker references and tool versions. Ran `& $blender --background --factory-startup --python-exit-code 1 --python Tools\character_body.py` and `& $blender --background "$d\Lumberjack.blend" --python-exit-code 1 --python Tools\character_review.py` with $d set to .build/review/character/2.02. The first cage had ten underarm face intersections. Repositioned and rotated the first three deltoid rings and repeated both commands.
+- Reviewed front.png and side.png from the reopened scratch source. Broad shoulders taper to the waist, arms clear the ribs and the slight elbow and knee bends are visible in profile. Both feet reserve 30 mm for soles. Copied the reviewed file to ArtSource/Character/Lumberjack.blend. Confirmed matching SHA-256 and reran the review against that path using the command in [Character.md](Docs/Character.md).
+- verified.log records a clean Blender 5.1.2 reopen and zero intersections on both manifold surfaces. Mirrored cage has 2,242 vertices and 2,252 faces. Each half has 56 hip quads and 64 each for shoulder, knee and elbow patches. Subdivided crown 1.770837 m, EyeLine 1.640 m, ground origin zero. Construction review only. Face and hand detail and rigged bending tests remain scheduled.
+- Extended Tools/asset_manifest.py and ran `& $py Tools\asset_manifest.py` then `& $py Tools\asset_manifest.py --check`. Both passed with 168 originals and 28 Poly Haven sets. index.log is beside the views. No runtime or release changes.
