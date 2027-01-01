@@ -60,7 +60,7 @@ Reusable prompt for a fresh session
 
 ### Verify the Windows build
 
-- [ ] **2.14 — Package and review the playable result.** Reimport from a clean project copy and export Windows Desktop x64 to a separate `Distribution/Brackenwood-Character/` folder. Preserve the original executable and its performance evidence. Update the README, V control, character authoring notes, credits and source manifest. Include the applicable notices with the build.
+- [x] **2.14 — Package and review the playable result.** Reimport from a clean project copy and export Windows Desktop x64 to a separate `Distribution/Brackenwood-Character/` folder. Preserve the original executable and its performance evidence. Update the README, V control, character authoring notes, credits and source manifest. Include the applicable notices with the build.
   - **Pass when** the standalone build runs offline and passes headless and graphical checks. Review real packaged frames at rest and in motion in both views, including a V switch, obstacle recovery and the ford. Check WASD, mouse, F1–F4, Escape and footsteps. Reopen the Blender source, verify the source index and record evidence against each Phase 2 goal. Leave unverified work open.
 
 ## Phase 1 — Completed forest demo

@@ -11,6 +11,25 @@ var mixer
 var failures := PackedStringArray()
 var passed := 0
 
+# Run with --fixed-fps 60 and an existing --review directory. Read back
+# after drawing so the camera and rig are from the same rendered frame.
+var sequence := ""
+var remaining := 0
+
+func review(label: String, count: int) -> void:
+	if world.field and world.options.has("review"):
+		sequence = label
+		remaining = count
+
+func save_review_frame() -> void:
+	if remaining <= 0: return
+	remaining -= 1
+	var file := "%s-%05d.png" % [sequence,Engine.get_frames_drawn()]
+	var path := str(world.options.review).path_join(file)
+	if get_viewport().get_texture().get_image().save_png(path) != OK:
+		remaining = 0
+		check(false,"Save review frame "+path)
+
 func check(ok: bool, note: String) -> void:
 	if ok:
 		passed += 1
@@ -71,6 +90,7 @@ func camera_checks() -> void:
 		check(cam.is_position_in_frustum(actor.global_position+Vector3.UP*height),"Boot and head clearance "+str(height))
 	switch_view(false)
 	switch_view(true)
+	review("switch",42)
 	var heading: float = actor.rotation.y
 	mouse(Vector2(90,55))
 	await get_tree().process_frame
@@ -98,6 +118,7 @@ func camera_checks() -> void:
 	await ticks(3)
 	await get_tree().process_frame
 	check(cam.position.z>.3 and cam.position.z<.53 and not actor.visual.visible,"Retract before wall and hide close mesh")
+	review("recovery",38)
 	wall.free()
 	var previous: float = actor.arm
 	var smooth := true
@@ -301,6 +322,7 @@ func replay_trail(inputs: PackedFloat64Array, positions: PackedVector3Array, pha
 		error = maxf(error,actor.position.distance_to(positions[i]))
 		phase_error = maxf(phase_error,absf(actor.cycles-phases[i]))
 		if not switched and actor.position.y<0 and fposmod(actor.cycles,.5)>.2:
+			review("follow-ford",24)
 			var pose := rig.get_bone_global_pose(rig.find_bone("Foot.R"))
 			switch_view(false)
 			switch_view(true)
@@ -339,6 +361,9 @@ func run(main) -> void:
 	world=main
 	actor=world.walker
 	mixer=world.soundscape
+	if world.field and world.options.has("review"):
+		RenderingServer.frame_post_draw.connect(save_review_frame)
+		review("opening",30)
 	if world.options.has("audio-check"):
 		await record_mix()
 		return
@@ -406,6 +431,7 @@ func run(main) -> void:
 	var hits := 0
 	var frames := 0
 	var inputs := PackedFloat64Array()
+	var ford_seen := false
 	var positions := PackedVector3Array()
 	var phases := PackedFloat64Array()
 	key(KEY_W,true)
@@ -420,6 +446,9 @@ func run(main) -> void:
 			positions.append(actor.position)
 			phases.append(actor.cycles)
 			frames+=1
+			if not ford_seen and actor.position.y<0:
+				ford_seen = true
+				review("eye-ford",24)
 			deepest=minf(deepest,actor.position.y)
 			if actor.is_on_floor(): hits+=1
 		if point().distance_to(waypoint)>.2:

@@ -1,5 +1,21 @@
 # Character authoring and interchange
 
+## Working with version 0.2.0
+
+Start from [Lumberjack.blend](../ArtSource/Character/Lumberjack.blend) in Blender 5.1.2. The construction steps below describe successive versions. Running an early generator on the finished model can discard later edits. For animation, use [Add an action](#add-an-action) and keep the Woodsman rest pose intact. The traveling Walk action defines the stride. Idle and Walk_InPlace are the runtime clips.
+
+Run the 2.08 source check on an unchanged copy before editing. It expects exactly the three shipped actions. For a new clip, extend the action list in the check and the export workflow before testing it. After a change to stride length or timing, remeasure the traveling cycle, update Walker's cycle constants and check both contacts against the imported keys. Rebuild using [the player export steps](#player-visual-in-209). Regenerate the source manifest only after reviewing changes to ArtSource.
+
+Use the Windows Desktop preset in the repository README. Its default destination keeps the forest-only build intact. To reproduce the [release review](Character-release.md), run from the repository root in PowerShell with a fresh output directory. The optional review argument records viewport PNGs during verification. The synthetic controls use the same input handlers as play and leave the saved quality setting alone.
+
+~~~powershell
+$exe = "$pwd/Distribution/Brackenwood-Character/Brackenwood.exe"
+$frames = New-Item -ItemType Directory ".build/review/character/recheck-$(Get-Date -Format yyyyMMdd-HHmmss)"
+Start-Process $exe -Wait -ArgumentList "--headless --fixed-fps 60 --log-file `"$frames/head.log`" -- --verify"
+Start-Process $exe -Wait -ArgumentList "--windowed --resolution 1280x720 --fixed-fps 60 --log-file `"$frames/live.log`" -- --verify --quality=high --size=1280x720 --review=`"$frames`""
+Start-Process $exe -Wait -ArgumentList "--windowed --resolution 1280x720 --log-file `"$frames/sound.log`" -- --quality=high --audio-check=`"$frames/walk.wav`""
+~~~
+
 ## Source decision for 2.02
 
 Build the lumberjack from original geometry in Blender 5.1.2. Start with a mirrored half torso made from transverse quad rings. Bridge the pelvis to the leg loops, route the shoulder loops around the deltoid into the armpit and add support rings on either side of each bend. Keep the subdivision cage editable. Shape the head and hands from original loops. Fit front and profile silhouettes together in a relaxed A-pose with palms inward, arms about 40 degrees from the torso and slightly bent elbows and knees. Use the 1.77 m Walker capsule and 1.64 m eye line as clothed references. Reserve about 30 mm under the bare feet for soles and check the actual thickness when fitting boots.

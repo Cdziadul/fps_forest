@@ -1,5 +1,63 @@
 # Brackenwood handoff
 
+## 2.14 complete - stop here
+
+Phase 1 and 2.01 through 2.14 are packaged and reviewed. Preserve the offline first-person forest, V-toggle lumberjack, editable A-pose, grounded gait and sound. See GOALS.md for acceptance and Docs/Character-release.md for goal-by-goal evidence. Close-up facial realism remains limited, particularly skin, hairline and eyes. Camera recovery briefly crops the character. Contact checks sample collision markers. No benchmark was requested.
+
+Master 148896c, initially clean, now uncommitted. Changed Forest/project.godot and export_presets.cfg for 0.2.0 and a separate default export to protect Phase 1. Forest/scripts/verification.gd adds optional frame readback during verification only. Updated README.md, Docs/Character.md, Credits.md, Source-files.csv, Tools/asset_manifest.py, PLAN.md, PROGRESS.md and this file. Added Docs/Character-release.md and Screenshots/Character/{Trail,Ford}.png. The ignored Distribution/Brackenwood-Character folder contains the EXE, README, credits, notices and manifest. No commit or deployment.
+
+Blender reopened and passed, 168 sources verified. Cache-free source 338/338, isolated executable 338/338 and 359/359 graphical. All three isolated runs exited 0. Reviewed 157 frames and audio. No blocker or pending numbered task. No further action unless requested. Recheck from the project root with the following commands. Use fresh folders for rebuilds and preserve the evidence below.
+
+~~~powershell
+git status -sb
+Get-FileHash Distribution/Brackenwood-Character/Brackenwood.exe,Distribution/Brackenwood/Brackenwood.exe
+& ./.build/py/Scripts/python.exe Tools/asset_manifest.py --check
+Get-Content .build/review/character/2.14/results.txt
+~~~
+
+## 2.14 operation log (completed)
+
+Initial checkpoint on master148896c, initially clean
+Package a separate offline x64 character build. Preserve Phase 1. Confirmed prior 338 and 359 passes. First update source index, preset and verification captures. Reopen the rig and verify 168 sources, then require clean copy, zero exits, 338 passes and embedded EXE. Next test isolated controls, sound and both views, document results and finish tracking. No blocker.
+~~~powershell
+$d="$pwd/.build/review/character/2.14"; $g='.\.build\engine\Godot_v4.8-stable_win64_console.exe'; $py='.\.build\py\Scripts\python.exe'; $b='C:\Program Files\Blender Foundation\Blender 5.1\blender.exe'; $out="$pwd/Distribution/Brackenwood-Character"; $exe="$out/Brackenwood.exe"
+& $b -b ArtSource/Character/Lumberjack.blend --python-exit-code 1 -P Tools/walk_review.py *> "$d/blender.log"
+Get-Content "$d/blender.log" -Tail 6
+& $py Tools/asset_manifest.py
+& $py Tools/asset_manifest.py --check
+if(Test-Path "$d/Forest"){throw 'Use a fresh directory'}
+robocopy Forest "$d/Forest" /E /XD .godot /NFL /NDL > "$d/copy.log"
+if($LASTEXITCODE -ge 8){throw 'Copy failed'}
+& $g --headless --path "$d/Forest" --import *> "$d/import.log"
+if($LASTEXITCODE){throw 'Import failed'}
+& $g --headless --path "$d/Forest" --fixed-fps 60 -- --verify *> "$d/source.log"
+if($LASTEXITCODE){throw 'Source failed'}
+New-Item -ItemType Directory -Force $out | Out-Null
+& $g --headless --path "$d/Forest" --export-release 'Windows Desktop' $exe *> "$d/export.log"
+if($LASTEXITCODE){throw 'Export failed'}
+Get-FileHash $exe
+~~~
+
+Blender 5.1.2 passed walk_review.py on the delivered source. Manifest generated and rechecked 168 originals. Cache-free import underway (259 copied). After export run the isolated EXE alone, require both --verify exits 0, no network endpoints observed, --audio-check WAV and review PNG sequences.
+
+~~~powershell
+& "$d/test.ps1"
+~~~
+
+While the clean textures import, check verification.gd against the working Forest cache. Require no script errors and 338 passes.
+~~~powershell
+& $g --headless --path Forest --fixed-fps 60 --log-file "$d/preflight.log" -- --verify
+~~~
+
+Working-cache preflight passed 338/338 including Escape. Pending clean build and isolated tests. After testing, bundle the notices, credits, README and manifest. Check SHA-256 equality, local links, stereo WAV levels and consecutive 720p images, then inspect the five review sheets.
+~~~powershell
+Copy-Item Docs/Character-release.md "$out/README.md"
+Copy-Item Docs/Credits.md,Docs/Source-files.csv,Docs/Godot-Notices.txt $out
+& $py "$d/check.py"
+~~~
+Clean import, source 338/338 and export passed. Non-debug 0.2.0.0 EXE 528206032 bytes, SHA-256 6ac80393fa599627d1cf1e221744a37ee11fb5a1de54e9b46b5ba83839c9690f. Running test.ps1 above.
+Headless isolated 338/338 passed, 176 endpoint samples clear. Reviewed 30 opening, 41 switch and 38 recovery frames. switch-00051.png copied to Screenshots/Character/Trail.png. Waiting for graphical and audio runs. No change to original release.
+
 ## Phase 2.13 complete
 
 Walker starts reversals while braking and keeps the stride through short drops. PlayerVisual staggers the return to idle and fits the boots to terrain with a heel and toe probe, a stance anchor and a two-bone solve. Only the visual rig adjusts. The capsule, clock, footsteps and first-person camera retain their previous roles.

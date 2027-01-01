@@ -6,7 +6,7 @@ Brackenwood embeds Godot Engine 4.8 under the MIT license. The accompanying noti
 
 ## Art
 
-- The [editable character](Character.md) uses original Brackenwood geometry, hair, plaid flannel, denim, work boots and procedural textures. It is part of the Phase 2 source only. The forest-only release is unchanged.
+- The lumberjack in version 0.2.0 uses original Brackenwood geometry, hair, plaid flannel, denim, work boots, procedural textures, skeleton, skin weights and animation. The editable source is `ArtSource/Character/Lumberjack.blend`. The game uses its baked textures, skinned mesh, Idle and Walk_InPlace actions. No external character assets were used. The CC0 terms below apply to the identified third-party assets.
 
 - Poly Haven supplied 28 CC0 1.0 source sets for bark, ground, vegetation, rocks and deadwood. The per-set download records in the editable project's `ArtSource/PolyHaven` directory and the source manifest identify the files and their origins. [Poly Haven license](https://polyhaven.com/license) · [Source manifest](Source-files.csv)
 - The moss material uses ambientCG Moss002 under CC0 1.0. [Moss002](https://ambientcg.com/a/Moss002) · [ambientCG license](https://docs.ambientcg.com/license/)
