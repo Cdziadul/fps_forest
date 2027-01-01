@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/character/lumberjack.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/player_visual.gd" id="2_visual"]
+
+[node name="PlayerVisual" type="Node3D"]
+visible = false
+script = ExtResource("2_visual")
+
+[node name="Lumberjack" parent="." instance=ExtResource("1_model")]

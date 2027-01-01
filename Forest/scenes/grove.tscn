@@ -1,9 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/grove.gd" id="1_grove"]
 [ext_resource type="PackedScene" path="res://generated/woods.scn" id="2_woods"]
 [ext_resource type="Script" path="res://scripts/walker.gd" id="3_walker"]
 [ext_resource type="Script" path="res://scripts/soundscape.gd" id="4_audio"]
+
+[ext_resource type="PackedScene" path="res://scenes/player_visual.tscn" id="5_visual"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule"]
 radius = 0.305
@@ -39,6 +41,13 @@ current = true
 fov = 64.0
 near = 0.045
 far = 154.0
+
+[node name="Follow" type="Camera3D" parent="Walker"]
+fov = 54.0
+near = 0.045
+far = 154.0
+
+[node name="PlayerVisual" parent="Walker" instance=ExtResource("5_visual")]
 
 [node name="Soundscape" type="Node3D" parent="."]
 script = ExtResource("4_audio")

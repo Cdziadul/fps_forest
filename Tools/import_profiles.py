@@ -13,7 +13,7 @@ for f in root.rglob('*.import'):
                     'mipmaps/generate':True,'detect_3d/compress_to':0,'process/fix_alpha_border':alpha,
                     'mipmaps/preserve_alpha_test_coverage':alpha,'mipmaps/alpha_test_threshold':0.39}
         else:
-            params={'compress/mode':0, 'mipmaps/generate':False, 'compress/normal_map':2,
+            params={'compress/mode':0, 'mipmaps/generate':f.parent.name=='character', 'compress/normal_map':2,
                     'detect_3d/compress_to':0,'process/fix_alpha_border':False}
     elif f.name.endswith('.ogg.import'):params={'loop':True}
     elif f.name.endswith('boughs.wav.import'):params={'edit/loop_mode':2,'compress/mode':0}

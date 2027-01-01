@@ -1,10 +1,14 @@
 """Generate seamless Godot preview maps, in linear space until PNG encoding."""
+import sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter
 
-out = Path(__file__).resolve().parents[1]/'.build/review/character/2.06'
+root = Path(__file__).resolve().parents[1]
+out = root/'.build/review/character/2.06'
+if '--player' in sys.argv:
+    out = root/'Forest/assets/character'
 out.mkdir(exist_ok=True, parents=True)
 rng = np.random.default_rng(206)
 size = 1024

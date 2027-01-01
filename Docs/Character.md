@@ -10,9 +10,9 @@ Later, duplicate fitted regions into separate garment panels, offset them for ea
 |---|---|---|
 | Original gauge and measurement code | [Blender generator](../Tools/character_probe.py) and [Godot check](../Tools/character_measure.gd) | Verified in 2.01 |
 | Disposable Godot project and gauge.glb | `.build/review/character/2.01/` | Local only |
-| [Editable body](../ArtSource/Character/Lumberjack.blend) | `ArtSource/Character/Lumberjack.blend` | A-pose with 2.03 skin and hair, 2.04 jeans and work boots, 2.05 rolled flannel and 2.07 armature |
+| [Editable body](../ArtSource/Character/Lumberjack.blend) | `ArtSource/Character/Lumberjack.blend` | A-pose with 2.03 skin and hair, 2.04 jeans and work boots, 2.05 rolled flannel, 2.07 armature and 2.08 actions |
 | Original skin and hair textures | Inside Lumberjack.blend | Pigment attributes and material nodes |
-| Skinned runtime export | `Forest/assets/character/` | Planned for 2.09 |
+| Skinned runtime export | `Forest/assets/character/` | Attached to Walker in 2.09 |
 
 **Provenance and terms.** The gauge was written for this project. The selected character workflow uses only project-created meshes, maps, rig and actions. No external base, scan, pattern, add-on asset or source URL applies. No third-party character license requires attribution or restricts modification, editable source delivery or offline game distribution. This workflow grants no new public license. Index the actual inputs with `Tools/asset_manifest.py` as they are created. If any outside source is introduced, first document its author, URL, license and permission for all three uses.
 
@@ -157,7 +157,7 @@ Append .L for negative X or .R for positive X to each limb and digit name, for e
 2. Create a new action, give it a unique name and enable the shield. Key the starting pose with I using Location & Rotation. Use quaternion rotation for the joints. Move to each new frame, pose and insert keys. Scrub through both sides and watch the boot markers.
 3. To return to the A-pose, unlink the action and clear the transforms again. Rest Position temporarily bypasses animation for inspection. Switch back to Pose Position before editing or testing. Never apply a flexed pose as the armature rest pose.
 
-### Recheck the bind
+### Recheck the bind on the archived 2.07 file
 
 Run from the repository root. The optional render flag saves front, side, rear and right-hand Workbench views of the evaluated meshes for all five frames. These check deformation only. The disposable action flexes both shoulders by 28 degrees, elbows by 21 and 55, hips by -14 and 26, knees by 15 and 45, ankles by ±10 and digit joints by 15, 26 and 12. The feet are free in this test. Grounded motion belongs to 2.08. Each frame tests the skin against the Workwear and Flannel meshes. The enclosed top of each welt contacts the bare sole at rest height 32 mm. The test checks the face in foot space and rejects contact elsewhere.
 
@@ -165,7 +165,7 @@ Run from the repository root. The optional render flag saves front, side, rear a
 $b = 'C:\Program Files\Blender Foundation\Blender 5.1\blender.exe'
 $s = 'ArtSource/Character/Lumberjack.blend'
 $d = '.build/review/character/2.07'
-& $b -b $s --python-exit-code 1 -P Tools/rig_review.py -- render
+& $b -b "$d/Lumberjack.blend" --python-exit-code 1 -P Tools/rig_review.py -- render
 if ($LASTEXITCODE) { throw 'Rig review failed' }
 ~~~
 
@@ -175,3 +175,96 @@ The review removes its action and checks restored coordinates in memory. It neve
 & $b -b .build/review/character/2.05/Lumberjack.blend --python-exit-code 1 -P Tools/character_rig.py
 & $b -b "$d/Lumberjack.blend" --python-exit-code 1 -P Tools/rig_review.py
 ~~~
+
+## Walk and idle in 2.08
+
+Select Woodsman and choose an action in the Action Editor. All three have protected data blocks. The source opens unassigned in the A-pose. Use 30 fps. For playback omit the duplicate endpoint. Include it when exporting so that the last interval is preserved.
+
+| Action | Keys | Playback | Use |
+| --- | --- | --- | --- |
+| Idle | 1–121 | 1–120 | Four seconds of quiet breathing and weight shift with both boots grounded |
+| Walk | 1–33 | 1–32 | Editable forward stride along Blender +Y. Accumulate the Root displacement on each repeat |
+| Walk_InPlace | 1–33 | 1–32 | Runtime loop with identical joint motion and zero Root translation |
+
+Measured from right heel strike to right heel strike on Walk, **D = 1.320 m**, **T = 32/30 s** (1.066667 s), **D / T = 1.2375 m/s**. Right contact is frame 1 at 0 s. Left contact is frame 17 at 16/30 s (0.533333 s), 0.660 m along the stride. Frame 33 starts the next right step. For each foot the sole settles four frames after strike. The heel starts rising after twelve frames and toe-off occurs at nineteen. Only the two strikes should trigger footsteps.
+
+The authored curves shift the pelvis toward the loaded leg and counter-rotate the chest. The knee solver targets a rolling heel, a fixed sole and a forefoot pivot, then guides the ankle through swing. All rotations are baked to local FK so no solver or controls are needed in the game. Export only Idle and Walk_InPlace in 2.09. Preserve the cyclic endpoint, ignore the scene playback limit for Idle and check the imported durations. Move Walker along Godot −Z for forward travel in 2.11.
+
+From the repository root, check the existing blend with the commands below. The optional render pass outputs front, profile and rear together for each sample, followed by an idle pose. To regenerate the original clips from scratch, use only the archived rig as input. The generator writes to the 2.08 review folder.
+
+~~~powershell
+$b = 'C:\Program Files\Blender Foundation\Blender 5.1\blender.exe'
+$s = 'ArtSource/Character/Lumberjack.blend'
+& $b -b $s --python-exit-code 1 -P Tools/walk_review.py
+& $b -b $s --python-exit-code 1 -P Tools/walk_review.py -- render
+# Optional scratch rebuild
+& $b -b .build/review/character/2.07/Lumberjack.blend --python-exit-code 1 -P Tools/character_walk.py
+~~~
+
+## Player visual in 2.09
+
+The child scene at Walker/PlayerVisual holds the imported rig at identity. Walker/Body still handles collision and Walker/Eye still opens in first person. The model starts hidden in Idle. The external review script temporarily shows the same instance and switches clips without adding game controls.
+
+From the project root, run these commands in order and check each exit code. Keep the generated .import sidecars with the maps and GLB. The first import assigns IDs and the second applies the mipmap settings.
+
+~~~powershell
+$py = '.\.build\py\Scripts\python.exe'
+$g = '.\.build\engine\Godot_v4.8-stable_win64_console.exe'
+$b = 'C:\Program Files\Blender Foundation\Blender 5.1\blender.exe'
+$s = 'ArtSource/Character/Lumberjack.blend'
+$d = '.build/review/character/2.09'
+& $b -b $s --python-exit-code 1 -P Tools/character_export.py
+& $py Tools/character_occlusion.py --player
+& $py Tools/character_timing.py
+& $py Tools/character_surfaces.py --player
+& $g --headless --path Forest --import
+& $py Tools/import_profiles.py
+& $g --headless --path Forest --import
+& $g --path Forest --windowed --script "$pwd/Tools/player_review.gd" -- --quality=high
+& $g --headless --path Forest -- --verify
+~~~
+
+The exporter works in memory and leaves the source untouched. It freezes construction modifiers ahead of the armature, preserves cotton Grain and projects skin, denim and leather UVs along the dominant face axis in the A-pose. The grain now follows the weighted vertices. The cavity bake uses the dressed rest mesh. Both previews use the same material definitions in Forest/assets/character/materials.gd.
+
+The review uses contacts.json in the phase folder. For each foot and toe bone, transform its rest marker by the current skeleton pose times the inverse global rest transform. Compare those four points with the Blender empties sampled at 30 Hz. This isolates import fidelity from slope and locomotion effects.
+
+Blender numbers the first key as frame 1. The timing pass rebases each shared glTF time array to zero and updates its bounds after checking every interval. Keep all endpoint samples. The Godot scene import keeps immutable tracks and full mesh precision, with generated LODs off. Preserve these options when recreating an import sidecar.
+
+Keep the AnimationPlayer optimizer disabled under the GLB advanced import settings. The default key reduction changed the bone transforms enough to move a boot marker by 1.46 mm. With all samples retained, the largest measured difference across three cycles of each clip was below 0.002 mm. These measurements refer to markers in model space. Terrain clearance and walking travel remain separate checks.
+
+## Switching views in 2.10
+
+Press V to switch between Walker/Eye and Walker/Follow. Eye retains the original first-person pitch and translation path. Both views share Walker yaw, movement, stride and the same animation state. Exposure samples the current camera. Normal captures still start in Eye.
+
+Follow uses a 54 degree vertical field of view at 2.65 m from a height-smoothed pivot 1.10 m above the feet. The pitch curve compresses steep angles so looking down keeps the camera behind the shoulders. A swept 18 cm sphere excludes Walker and shortens the camera distance immediately against solid scenery. Recovery eases out along the current sight line. Below 68 cm horizontal clearance the model disappears to prevent looking inside it. It returns above 76 cm to avoid flickering at the threshold. Pressing V in tight quarters still returns to Eye.
+
+Run the project with --verify to exercise held V, repeated switches, walking, mouse look, framing, a temporary obstruction, recovery and terrain clearance.
+
+## Distance-driven gait in 2.11
+
+Walker uses the measured 1.320 m cycle and 32/30 s duration for a dry speed of 1.2375 m/s. The existing water multiplier gives 1.002375 m/s. Both cameras follow the same body. Only the collision controller moves it, including the existing vertical clearance for low steps.
+
+After move_and_slide(), Walker adds grounded horizontal displacement above 0.1 mm to the cycle count in units of 1.320 m. The fractional part selects the time in Walk_InPlace. PlayerVisual uses a manually advanced AnimationTree so Idle follows time while the walking pose follows displacement, even when hidden. Walking blends in over about 0.14 s and out over about 0.18 s. A stop preserves the phase and a placement resets it. The visual turns toward smoothed world travel independently of camera yaw.
+
+The --verify lane measures three dry cycles per view and checks that the skeleton moves at half a cycle offset and repeats at the end. The same interval at water speed covers 2.43 cycles. A wall tests blocked input. The forest tests cover physical WASD, diagonal speed, facing, the ford, terrain and obstacle collisions.
+
+## Surface footsteps in 2.12
+
+Placement starts silently on the right heel. Walker emits `step_taken` as the unwrapped cycle crosses each half (left) and whole (right) cycle. Each signal carries the surface under the controller on that physics tick and the cumulative distance at the crossing. Switching views preserves the cycle. Water slows both animation and sound while keeping strikes 0.660 m apart.
+
+The `--verify` CONTACT lines report the foot, surface, distance since placement, target cycle and cycle sampled on that tick. The checks compare the playing stream to the selected bank and count the sounds against the distance walked.
+
+## Trail review in 2.13
+
+Walker still determines movement, heading, gait phase and contact sounds. When the player reverses, the body begins turning during deceleration. Starting takes about 0.14 s and settling about 0.18 s. A staggered lift brings the boots back to idle. Brief loss of ground contact over a lip holds the stride without advancing its clock.
+
+After sampling the animation, PlayerVisual probes the two tread positions on each boot. The supporting point shifts from heel to forefoot as the boot rolls. A world-space anchor holds the sole across brief gaps in floor contact and fades out during toe-off. A two-bone solve bends the thigh and shin to aim the boot along the grade, with up to 16 cm of vertical adjustment and a limited hip drop for reach. Placement clears the correction history. The first-person eye and capsule never inherit this adjustment.
+
+Run the following from the project root. The external review script takes two 60 Hz movement ticks per pose. It captures that same pose through Follow and a side camera. The output includes a CSV of signed vertical distances from supporting markers to physics surfaces, in metres. These samples exclude the swing phase and do not measure individual leaves, every tread vertex or the water plane.
+
+~~~powershell
+$g='.\.build\engine\Godot_v4.8-stable_win64_console.exe'; $d='.build/review/character/2.13'; $tag='review'
+& $g --path Forest --windowed --resolution 1280x720 --fixed-fps 60 --audio-driver Dummy --log-file "$pwd/$d/$tag.log" --script "$pwd/Tools/trail_review.gd" -- --size=1280x720 --quality=high --tag=$tag
+~~~
+
+The verification route records absolute yaw each physics tick with W held in Eye. Follow replays those inputs from the same placement and toggles V twice in the ford. REPLAY compares the position and cycle on every tick, plus total steps. STANCE measures absolute height error on the supporting tread through phase 0.59 of each foot. PLANT measures horizontal drift during the flat heel interval from 0.125 to 0.25. Both measurements use the posed skeleton, after terrain correction.

@@ -63,9 +63,10 @@ func _place(index: int) -> void:
 		env.tonemap_exposure = exposure_target()
 
 func exposure_target() -> float:
-	var pos := eye.global_position
+	var active := get_viewport().get_camera_3d()
+	var pos := active.global_position
 	var sky_access := field.get_pixel(clampi(roundi((pos.x+32.)*8.),0,512),clampi(roundi((pos.z+32.)*8.),0,512)).g
-	var bright := clampf(-eye.global_basis.z.y,0.,1.)
+	var bright := clampf(-active.global_basis.z.y,0.,1.)
 	return clampf(1.068-.115*sky_access-.28*bright,.74,1.07)
 
 func _process(dt: float) -> void:

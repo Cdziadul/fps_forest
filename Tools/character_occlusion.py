@@ -1,12 +1,16 @@
 """Bake short-range cavity shading into a copy of the static preview's Pigment."""
 import json
 import struct
+import sys
 from pathlib import Path
 import numpy as np
 from embreex.rtcore_scene import EmbreeScene
 from embreex.mesh_construction import TriangleMesh
 
-out = Path(__file__).resolve().parents[1]/'.build/review/character/2.06'
+root = Path(__file__).resolve().parents[1]
+out = root/'.build/review/character/2.06'
+if '--player' in sys.argv:
+    out = root/'.build/review/character/2.09'
 data = bytearray((out/'rest.glb').read_bytes())
 length = struct.unpack_from('<I',data,12)[0]
 doc = json.loads(data[20:20+length])
@@ -56,6 +60,12 @@ for name,p,n,c in targets:
     print(name,len(origin),blocked.mean(),flush=True)
     strength = {"Nail plates":.21,"Lids":.23,"Ears":.34,"Lumberjack":.43}.get(name,.64)
     c[mask,:3] = c[mask,:3]*(1-strength*np.clip(blocked[:,None],0,1))
-(out/'shaded.glb').write_bytes(data)
+target = out/'shaded.glb'
+if '--player' in sys.argv:
+    assert {a['name'] for a in doc['animations']} == {'Idle','Walk_InPlace'}
+    assert all('skin' in n for n in doc['nodes'] if 'mesh' in n)
+    target = root/'Forest/assets/character/lumberjack.glb'
+    target.parent.mkdir(parents=True,exist_ok=True)
+target.write_bytes(data)
 
 

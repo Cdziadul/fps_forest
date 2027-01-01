@@ -1,47 +1,135 @@
 # Brackenwood handoff
 
-## Phase 2.07 complete - stop here
+## Phase 2.13 complete
 
-Objective and acceptance remain in GOALS.md and PLAN.md. Add one realistic lumberjack with rolled flannel, denim and boots, reusable A-pose, natural walk and matched camera speed. Preserve the default unobstructed first person view and add V for third person.
+Walker starts reversals while braking and keeps the stride through short drops. PlayerVisual staggers the return to idle and fits the boots to terrain with a heel and toe probe, a stance anchor and a two-bone solve. Only the visual rig adjusts. The capsule, clock, footsteps and first-person camera retain their previous roles.
 
-### Verified state
+Evidence under .build/review/character/2.13. Godot 4.8 exited 0 for head5.log (338/338), live3.log (359/359, High 960x540 RTX 4050 Laptop) and planted.log. Both runs covered 42.82 m, 99.7% grounded, 64 sounds including three in water. Follow replayed all 2,167 Eye steering ticks with zero position or cycle difference, including mid-stride V checks in water. Maximum horizontal drift across 65 flat heel intervals was 0.102 mm rounded up. Absolute stance height error over 2,540 full-blend grounded samples was 5.42 mm at the 95th percentile and 35.60 mm maximum. Markers measure physics surfaces, not every boot vertex or decorative mesh. Dummy audio checked timing without listening.
 
-Phase 1 and 2.01 through 2.07 complete. Master d1616af includes 2.02. Uncommitted 2.03 through 2.07 changes in ArtSource/Character/Lumberjack.blend, Docs/Character.md, Docs/Credits.md, Docs/Source-files.csv, PLAN.md, PROGRESS.md, HANDOFF.md, Tools/asset_manifest.py and Tools/character_review.py. Untracked Tools/character_detail.py, detail_review.py, character_workwear.py, workwear_review.py, character_flannel.py, flannel_review.py, character_preview.py, character_preview.gd, character_surfaces.py, character_occlusion.py, character_rig.py and rig_review.py. No commit. Forest and Distribution unchanged.
+Reviewed 320 planted-*.png crops in 16-pose rear and side sequences through startup, the turn between obstacles, ascent, descent, wooden lip, bank, ford, stony exit, reversal and stop. Follow retained its 2.65 m arm here. Existing wall and slope checks exercise retraction. Clothing stayed attached and the alternate side angles cleared obstructions. Comparing scan.csv to planted.csv through frame 1083 (1,282 markers including transitions), absolute height error at the 95th percentile fell from 84.84 to 5.61 mm. Original captures had incorrect cropping or timing. Use planted only. The early head.log compile failure needed an explicit ray result type. Euler replay drifted 8.26 mm until both starts and absolute headings used the same basis. A separate check of final.csv revealed 146 mm of heel motion over the lip, prompting the anchor and PLANT regression.
 
-Use the promoted ArtSource file. Earlier generators rebuild from earlier states. Do not bind preview GLBs. The 2.06 static reference uses Grain UVs with 72 mm repeat and local triplanar detail that needs deforming UVs for runtime. See Docs/Character.md. The 2.07 source has a 52-bone direct FK rig, mirrored skin and footwear, seam meshes, unlinked curve backups and four bone-parented contact markers. Use Root for travel, Pelvis for body weight. Positive X is .R. Keep marker empties out of runtime skeleton. Shared shoulder falloff fixed underarm collisions. Corrected a digit indexing error and capped influences at four. No blocker.
+Phase 1 and 2.01 through 2.13 complete. Retain the open first-person forest, V-toggle animated player, matched pace and sound and offline Windows delivery per GOALS.md. Master 5816cf4 with uncommitted work since 2.08 preserved. This phase changed Forest/scripts/player_visual.gd, walker.gd, verification.gd, Docs/Character.md, PLAN.md, PROGRESS.md and HANDOFF.md and added Tools/trail_review.gd. Distribution unchanged. No blocker.
 
-Evidence in .build/review/character/2.07. combined.log and verified.log passed. Reviewed front, back, side and hand frames 1-5. Zero exterior skin contacts. Internal plantar contact at welt top was checked separately. Cleared action and reopened with 163 meshes, 389040 weighted vertices and original A-pose. Index passed for 168 originals. These are Blender construction checks. No grounded motion or runtime skinning verified.
+Stop here. When requested resume 2.14 only. Read the project instructions, goals and plan, inspect current status and logs with the commands below. Then prepare a clean import and separate Distribution/Brackenwood-Character Windows export, update documentation and license records and verify the standalone app and Blender source per PLAN.md. Preserve the Phase 1 release. Record commands before long operations.
 
-### Next session only - 2.08
+~~~powershell
+git status -sb
+git log -1 --oneline
+Get-Content .build/review/character/2.13/head5.log,.build/review/character/2.13/live3.log -Tail 12
+Get-Content Forest/export_presets.cfg,Docs/Character.md,README.md
+~~~
 
-Read tracking files and inspect disk. Confirm the matching hashes and PASS logs below. Record long operations first. Create a relaxed Idle and traveling Walk in a scratch copy. Review multiple loops front, side and rear for planted boots, weight and seam continuity. Record D, T, contacts and D/T. Bake an in-place copy and verify reconstructed travel. Keep both versions, update index and handoff and stop after 2.08. Then 2.09 through 2.14 remain in order.
+Reproduce 2.13 from the project root with fresh log names if needed.
+
+~~~powershell
+$g='.\.build\engine\Godot_v4.8-stable_win64_console.exe'; $d='.build/review/character/2.13'; $tag='planted'
+& $g --path Forest --windowed --resolution 1280x720 --fixed-fps 60 --audio-driver Dummy --log-file "$pwd/$d/$tag.log" --script "$pwd/Tools/trail_review.gd" -- --size=1280x720 --quality=high --tag=$tag
+& $g --headless --path Forest --fixed-fps 60 --log-file "$pwd/$d/head5.log" -- --verify
+& $g --path Forest --windowed --resolution 960x540 --audio-driver Dummy --log-file "$pwd/$d/live3.log" -- --verify --quality=high
+~~~
+
+## Phase 2.12 complete
+
+Walker emits a step on each half-cycle crossing after resolving the floor. The animation and sounds share grounded travel, including acceleration and braking. Placement skips the starting right heel. The existing material lookup, signal and sound banks remain in use.
+
+Godot 4.8 returned 0 with 318/318 headless and 339/339 graphical checks (High 960x540, RTX 4050 Laptop). In .build/review/character/2.12, head2.log and live.log have matching CONTACT records. Each traced 84 strikes within one physics tick, including seven on wood, seven on stone, eight in water, 61 on leaves and one on grass. The 42.83 m trail produced 64 sounds including three in the ford, with 99.7% grounded. The initial head.log missed grass because the route stayed on leaf litter there. Added a walk across the known grass patch. Silent resets, idle and wall stops passed, as did moving view changes in water. Dummy audio verified playback and bank selection without listening.
+
+Phase 1 and 2.01 through 2.12 complete. Preserve the first-person forest, V-toggle character, gait and sounds, and offline delivery per GOALS.md. Master 5816cf4 with uncommitted work from 2.08 onward. This phase edited Forest/scripts/walker.gd and verification.gd, Docs/Character.md, PLAN.md, PROGRESS.md and HANDOFF.md. Distribution unchanged. No blocker.
+
+Stop here. When requested start 2.13 only. Review consecutive rear and side Godot frames on the trail, compare identical input in both views and switch mid-stride per PLAN.md. Use a new 2.13 evidence directory for new runs. Packaging remains for 2.14. Inspect and reproduce 2.12 from the project root as follows.
+
+~~~powershell
+git status -sb
+git log -1 --oneline
+$g='.\.build\engine\Godot_v4.8-stable_win64_console.exe'; $d='.build/review/character/2.12'
+Get-Content "$d/head2.log","$d/live.log" -Tail 10
+Get-Content Forest/scripts/walker.gd,Forest/scripts/verification.gd,.build/review/character/2.11/review.gd
+& $g --headless --path Forest --fixed-fps 60 --log-file "$pwd/$d/head2.log" -- --verify
+& $g --path Forest --windowed --resolution 960x540 --audio-driver Dummy --log-file "$pwd/$d/live.log" -- --verify --quality=high
+~~~
+
+## Earlier checkpoints
+
+## Phase 2.11 complete
+
+Walker uses D/T, counts grounded horizontal cycles and steers PlayerVisual independently. Its manual AnimationTree blends Idle with the distance-sampled walk. Verification now includes a level lane, rig pose repetition, acceleration, braking, wall stops, water, physical key headings, diagonal speed and pace-based waypoint budgets. Existing collision, route and audio assertions retained.
+
+Godot 4.8 exited 0 for head.log (130/130) and live.log (151/151, High 960x540, RTX 4050 Laptop) under .build/review/character/2.11. Each view covered 3.96001 m in 3.2 s for 3.00001 cycles. Water covered 3.20760 m and 2.43 cycles. Both routes covered 42.82 m with 99.7% grounded and 55 legacy steps. Fixed an inferred bool parse error and five heading failures (heading.log) by typing the test flag and smoothing travel for yaw only. Reviewed 20 consecutive High Godot frames in sheet.png through walking, braking and idle. Final heading error on that stop fell from 0.244 to 0.038 radians. See render.log and review.gd.
+
+Phase 1 and 2.01 through 2.11 complete. Keep first-person forest startup, V-toggle animated player, gait-matched movement and steps, and offline Windows delivery per GOALS.md. Branch master at 5816cf4 with uncommitted 2.08 through 2.11 preserved. This phase changed Forest/scripts/walker.gd, player_visual.gd, verification.gd, Docs/Character.md, PLAN.md, PROGRESS.md and HANDOFF.md. Distribution unchanged. No blocker.
+
+Stop here. Next session when requested do 2.12 only. Replace legacy thresholds with strikes each half cycle using Walker.cycles. Keep material_underfoot, step_taken and sound banks. Test wrap, placement, switches, blocked movement and all surfaces per PLAN.md. Then 2.13 trail review and 2.14 packaging remain. From root in PowerShell inspect state and logs first. Commands below reproduce 2.11. Use new log destinations for 2.12.
+
+~~~powershell
+git status -sb
+git log -1 --oneline
+Get-Content Forest/scripts/walker.gd,Forest/scripts/verification.gd,Forest/scripts/soundscape.gd
+$g='.\.build\engine\Godot_v4.8-stable_win64_console.exe'; $d='.build/review/character/2.11';
+Get-Content "$d/head.log","$d/live.log" -Tail 12
+& $g --headless --path Forest --fixed-fps 60 --log-file "$pwd/$d/head.log" -- --verify
+& $g --path Forest --windowed --resolution 960x540 --audio-driver Dummy --log-file "$pwd/$d/live.log" -- --verify --quality=high
+& $g --path Forest --windowed --resolution 1280x720 --fixed-fps 30 --audio-driver Dummy --log-file "$pwd/$d/render.log" --script "$pwd/$d/review.gd" -- --quality=high
+~~~
+
+## Archived handoffs
+
+# Brackenwood handoff
+
+## Phase 2.10 complete - stop here
+
+Phase 1 and 2.01 through 2.10 complete. Goal per GOALS.md and PLAN.md is a clear first-person forest with a V-toggle animated lumberjack, distance-matched walking and steps, and offline Windows delivery. V now switches once per press without resetting movement, orientation or playback. Walker owns both cameras for shared yaw and movement. Eye remains the capture and startup view. Follow sweeps a sphere excluding Walker, eases back and hides the mesh at tight clearance. See Docs/Character.md.
+
+Master 5816cf4, uncommitted. Preserve 2.08 and 2.09 files listed below. This phase edited Forest/scenes/grove.tscn, Forest/scripts/walker.gd, grove.gd and verification.gd, Docs/Character.md, HANDOFF.md, PROGRESS.md and PLAN.md. Distribution unchanged. No blocker. Model still plays Idle during movement pending 2.11.
+
+Godot 4.8 returned 0 for head2.log (104/104), live2.log (125/125, RTX 4050 Laptop, High, 960x540) and render2.log under .build/review/character/2.10. Both routes covered 42.90 m with 55 steps. Reviewed 00-13.png from the live grove at High, full body through mouse turns between clear Eye views. At the trunk and boulder locations the sweep shortened from 2.65 m to 1.79 and 1.85 m. Verification covers held V, moving and stationary switches, framing, terrain and progressive recovery from a close wall. Initial scratch quit leaked audio resources. Using grove.exit_app fixed it. Final logs clean.
+
+## Next session - 2.11 only when requested
+
+Run from project root in PowerShell. Check logs and current files, then implement D/T pace (1.32 m per 32/30 s), grounded distance playback, idle blends and visual heading per PLAN.md. Update speed-dependent checks and retain collision coverage. Record commands before long runs. Later phases are 2.12 sound, 2.13 trail review and 2.14 packaging.
+
+~~~powershell
+git status --short --branch
+git log -1 --oneline
+$g = '.\.build\engine\Godot_v4.8-stable_win64_console.exe'
+$d = '.build/review/character/2.10'
+& $g --version
+Get-Content "$d/head2.log","$d/live2.log","$d/render2.log"
+Get-Content Forest/scripts/walker.gd,Forest/scripts/player_visual.gd,Forest/scripts/verification.gd
+# Recheck commands for 2.10
+& $g --headless --path Forest -- --verify
+& $g --path Forest --windowed --resolution 960x540 --audio-driver Dummy -- --verify --quality=high
+& $g --path Forest --windowed --resolution 1280x720 --audio-driver Dummy --script "$pwd/$d/review.gd" -- --quality=high
+~~~
+
+## Phase 2.09 archive
+
+Phase 1 and 2.01 through 2.09 are complete. See GOALS.md and PLAN.md for acceptance. Preserve the open first-person forest and reusable A-pose lumberjack. The goal includes a V camera toggle, distance-matched animation and steps, and offline Windows verification. Next is 2.10 only, then 2.11 pace, 2.12 sound, 2.13 trail review and 2.14 packaging.
+
+Master 5816cf4 contains 2.07. Keep the uncommitted 2.08 blend, source index, character_walk.py and walk_review.py. 2.09 added Forest/assets/character, scenes/player_visual.tscn, scripts/player_visual.gd and its UID, Tools/character_export.py, character_timing.py and player_review.gd. Changed grove.tscn, a walker.gd comment, Tools/character_occlusion.py, character_surfaces.py, character_preview.gd and import_profiles.py. Tracking changes in Docs/Character.md, PLAN.md, PROGRESS.md and HANDOFF.md. Distribution remains unchanged.
+
+Walker/PlayerVisual is hidden by default and plays Idle through its player property. The child inherits the feet origin and -Z forward. Body is the sole collider and Eye remains current. Keep one controller. Retain all animation keys and the zero-based GLB timestamps. Frame reduction and a one-frame lead caused errors during import. See Docs/Character.md for rebuild commands and PROGRESS.md for Blender validation warnings. The GLB is 167,656,480 bytes. No publication or commit. Traveling Walk remains in the source. D 1.32 m, T 32/30 s, pace 1.2375 m/s. Right strike 0 s, left 16/30 s.
+
+Evidence in .build/review/character/2.09. Both live and fresh rigs passed three cycles per clip with zero root drift and under 0.002 mm marker error. Both headless suites passed 71/71. Reviewed rendered front idle and side walk sequences and clear opening. No blocker. Travel, terrain adjustment and the new standalone build remain unverified. Do not change movement speed or step thresholds during 2.10.
+
+## Archived 2.09 resumption notes (superseded)
+
+Read project instructions and tracking files. Compare hashes against PROGRESS.md, then inspect input, exposure, view placement and verification. Log long operations before running. Implement the collision-aware V camera and its input and recovery checks in PLAN.md. Keep captures first person. Stop after 2.10.
 
 ~~~powershell
 Set-Location 'C:\Users\craig\projects\fps_forest'
-$py = '.\.build\py\Scripts\python.exe'
-$g = '.\.build\engine\Godot_v4.8-stable_win64_console.exe'
-$b = 'C:\Program Files\Blender Foundation\Blender 5.1\blender.exe'
-$d = '.build/review/character/2.07'
-$s = 'ArtSource/Character/Lumberjack.blend'
-
 git status --short --branch --untracked-files=all
 git log -1 --oneline
+$g = '.\.build\engine\Godot_v4.8-stable_win64_console.exe'
+$py = '.\.build\py\Scripts\python.exe'
+$b = 'C:\Program Files\Blender Foundation\Blender 5.1\blender.exe'
+$d = '.build/review/character/2.09'
 & $g --version
 & $b --version
 & $py --version
-Get-Content Docs/Character.md
-Get-Content "$d/combined.log","$d/verified.log","$d/index.log"
-Get-FileHash $s,"$d/Lumberjack.blend" | Format-List
-& $py Tools/asset_manifest.py --check
-& $b $s
+Get-FileHash ArtSource/Character/Lumberjack.blend,Forest/assets/character/lumberjack.glb | Format-List
+Get-Content "$d/pose.log","$d/check.log","$d/fresh-rig.log","$d/fresh-check.log"
+Get-Content Forest/scenes/grove.tscn,Forest/scenes/player_visual.tscn,Forest/scripts/player_visual.gd,Forest/scripts/walker.gd,Forest/scripts/grove.gd,Forest/scripts/verification.gd
 ~~~
-
-
-### Integration notes
-
-- Use the existing `CharacterBody3D` named `Walker` in `Forest/scenes/grove.tscn`. Its origin is at the feet, +Y is up, -Z is forward, the capsule is 1.77 m tall and the smoothed eye is at 1.64 m. Keep one movement and collision controller so the camera and model stay together. Preserve a clean first-person start.
-- `walker.gd` currently sets 1.78 m/s and a 0.81 water speed multiplier. Measure the gait in 2.08 before changing speed or contact timing. `verification.gd` includes fixed distance, time and cadence assumptions. `grove.gd` uses `Walker/Eye` for exposure and view placement. `soundscape.gd` listens for `step_taken`.
-- `Tools/asset_manifest.py` rejects unindexed files in `ArtSource`. Keep trial files in scratch. Extend source coverage when adding more character inputs, including any third-party terms. Use the original A-pose workflow in Docs/Character.md.
 
 ---
 
